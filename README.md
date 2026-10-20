@@ -76,8 +76,8 @@ from anyflow_bench import AnyFlowBench
 bench = AnyFlowBench(
     cache_dir='experiments/pretrained_models',
     devices=['cuda:0', 'cuda:1', 'cuda:2', 'cuda:3'],
-    width=832,
-    height=480,
+    width=1280,
+    height=704,
 )
 result = bench.evaluate(
     samples_dir='results/step4/samples',
@@ -88,6 +88,27 @@ print(result)
 ```
 
 Set `width` and `height` to match your generation config. Metric workers use the current Python interpreter by default. No manually written runtime JSON is required; the library records the runtime configuration internally.
+
+### Multiple nodes
+
+Run the same Python evaluation script on every GPU process with `torchrun`. For example, inside a four-node Slurm allocation with four GPUs per node:
+
+```bash
+export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
+export MASTER_PORT=29500
+srun --nodes=4 --ntasks=4 --ntasks-per-node=1 \
+  torchrun --nnodes=4 --nproc-per-node=4 \
+  --rdzv-id="$SLURM_JOB_ID" --rdzv-backend=c10d \
+  --rdzv-endpoint="$MASTER_ADDR:$MASTER_PORT" evaluate.py
+```
+
+`evaluate.py` can use the Python example above. Every rank must call `evaluate()` for the same inputs and steps. All nodes need the same package version, environment, and access to shared sample, output, and checkpoint paths. In distributed mode, each process uses its `LOCAL_RANK` GPU; the `devices` list applies to ordinary single-process evaluation.
+
+Rank 0 prepares inputs once. Pending metric tasks are partitioned across ranks without splitting or changing metric algorithms. After every task completes, rank 0 writes the summary and broadcasts the result to all ranks. Only rank 0 should write any additional application-level result files. Valid cached metric results are skipped on resume. Preparation, scoring, and summary errors are reported to all ranks.
+
+For a diagnostic subset, pass `smoke_indices={'vbench': [...], 'videogen_eval': [...]}` to `evaluate()`. Use original dataset-local IDs and include coverage for every video metric. The returned report is marked `evaluation_mode: smoke` and `benchmark_complete: false`; it is not a full benchmark summary.
+
+There are 20 metric tasks; tasks have different runtimes, so scaling is limited by the slowest assigned task. Coordination uses Gloo and does not reserve GPU memory for NCCL. The communication group is reused across successive `evaluate()` calls and closed at process exit. The original single-process API remains supported.
 
 Outputs include:
 
