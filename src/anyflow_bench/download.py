@@ -34,6 +34,27 @@ def fetch(url, path):
     partial.replace(path)
 
 
+BERT_REVISION = '86b5e0934494bd15c9632b12f734a8a67f723594'
+BERT_FILES = ('config.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.txt')
+
+
+def download_bert(cache_dir):
+    storage = cache_dir / 'models--bert-base-uncased'
+    ref = storage / 'refs/main'
+    revision = ref.read_text().strip() if ref.is_file() else BERT_REVISION
+    snapshot = storage / 'snapshots' / revision
+    if all((snapshot / name).is_file() for name in BERT_FILES) and any(
+        (snapshot / name).is_file() for name in ('model.safetensors', 'pytorch_model.bin')
+    ):
+        print('BERT cache complete; skipping download', flush=True)
+        return
+    snapshot = storage / 'snapshots' / BERT_REVISION
+    for name in (*BERT_FILES, 'model.safetensors'):
+        fetch(f'https://huggingface.co/google-bert/bert-base-uncased/resolve/{BERT_REVISION}/{name}', snapshot / name)
+    ref.parent.mkdir(parents=True, exist_ok=True)
+    ref.write_text(BERT_REVISION)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cache-dir', type=Path, default=Path('experiments/pretrained_models'))
@@ -53,10 +74,7 @@ def main():
     dino = root / 'vbench/dino_model/facebookresearch_dino_main'
     if not dino.exists():
         subprocess.run(['git', 'clone', '--depth', '1', 'https://github.com/facebookresearch/dino.git', str(dino)], check=True)
-    # Tag2Text and GRiT load this by name; download into the same offline HF cache.
-    from huggingface_hub import snapshot_download
-    snapshot_download('bert-base-uncased', cache_dir=str(root / 'vabench/huggingface/hub'),
-                      allow_patterns=['config.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.txt', 'pytorch_model.bin'])
+    download_bert(root / 'vabench/huggingface/hub')
     print(f'Metric assets downloaded to {root}')
 
 
