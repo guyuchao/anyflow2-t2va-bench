@@ -1,8 +1,10 @@
 """CPU-only public API; each GPU metric runs in its configured interpreter."""
+import atexit
 import csv
 import os
 import shutil
 from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
 from pathlib import Path
 from queue import Queue
 import subprocess
@@ -88,7 +90,46 @@ class AnyFlowBench:
         if proc.returncode:
             raise RuntimeError(f'{module} failed with exit {proc.returncode}; see {log}')
 
-    def evaluate(self, samples_dir, output_dir, model='model'):
+    def evaluate(self, samples_dir, output_dir, model='model', smoke_indices=None):
+        self.smoke_indices = smoke_indices
+        output = Path(output_dir).resolve()
+        if int(os.environ.get('WORLD_SIZE', '1')) == 1:
+            tasks = self._prepare(samples_dir, output)
+            self._score(tasks, self.devices)
+            return self._summarize(output, model)
+
+        import torch.distributed as dist
+        if not dist.is_initialized():
+            dist.init_process_group('gloo', timeout=timedelta(hours=6))
+            atexit.register(lambda: dist.destroy_process_group() if dist.is_initialized() else None)
+        rank, world = dist.get_rank(), dist.get_world_size()
+        prepared = self._distributed_phase(
+            lambda: (self._prepare(samples_dir, output), self.config_path) if rank == 0 else None, dist,
+        )
+        payload = [prepared]
+        dist.broadcast_object_list(payload, src=0)
+        tasks, self.config_path = payload[0]
+        devices = ('cpu',) if self.devices == ('cpu',) else (f"cuda:{os.environ['LOCAL_RANK']}",)
+        self._distributed_phase(lambda: self._score(tasks[rank::world], devices), dist)
+        result = self._distributed_phase(lambda: self._summarize(output, model) if rank == 0 else None, dist)
+        payload = [result]
+        dist.broadcast_object_list(payload, src=0)
+        return payload[0]
+
+    @staticmethod
+    def _distributed_phase(operation, dist):
+        result, error = None, None
+        try:
+            result = operation()
+        except Exception as exc:
+            error = f'rank {dist.get_rank()}: {type(exc).__name__}: {exc}'
+        errors = [None] * dist.get_world_size()
+        dist.all_gather_object(errors, error)
+        if any(errors):
+            raise RuntimeError('; '.join(error for error in errors if error))
+        return result
+
+    def _prepare(self, samples_dir, output_dir):
         from .summarize import load_group
 
         samples_dir, output = Path(samples_dir).resolve(), Path(output_dir).resolve()
@@ -111,8 +152,12 @@ class AnyFlowBench:
             media = folder / 'media.json'
             if not media.exists():
                 self._run('prepare', ['--dataset', dataset, '--videos', samples_dir / dataset,
-                          '--out', folder, '--config', self.config_path], folder / 'prepare.log')
-            payload = verify_input(media, metrics[0])
+                          '--out', folder, '--config', self.config_path] +
+                          (['--smoke-indices', ','.join(map(str, self.smoke_indices[dataset]))] if self.smoke_indices else []),
+                          folder / 'prepare.log')
+            payload = verify_input(media, metrics[0], allow_smoke=bool(self.smoke_indices))
+            if self.smoke_indices and payload['sample_indices'] != self.smoke_indices[dataset]:
+                raise ValueError('Prepared smoke sample indices differ from requested indices')
             if payload.get('video', {'width': 832, 'height': 480}) != self.config.get('video', {'width': 832, 'height': 480}):
                 raise ValueError('Prepared media resolution differs from config; use a new output directory')
             expected_paths = [str((samples_dir / dataset / f'{r["sample_index"]}.mp4').resolve())
@@ -126,13 +171,16 @@ class AnyFlowBench:
             for metric in metrics:
                 result = scores / f'{metric}.json'
                 if result.exists():
-                    cached = load_group(scores, [metric], dataset)[metric]
+                    cached = load_group(scores, [metric], dataset, smoke=bool(self.smoke_indices))[metric]
                     if cached['input_sha256'] != sha256(media) or cached['config_sha256'] != sha256(self.config_path):
                         raise ValueError(f'Stale cached score: {result}')
                 else:
                     tasks.append((metric, media, scores))
+        return tasks
+
+    def _score(self, tasks, devices):
         available = Queue()
-        for device in self.devices:
+        for device in devices:
             available.put(device)
 
         def score(task):
@@ -141,15 +189,22 @@ class AnyFlowBench:
             try:
                 python = self.config['python'].get(metric, self.config['python']['vbench'])
                 self._run('score', ['--metric', metric, '--input', media, '--output', scores,
-                          '--config', self.config_path, '--device', device], scores / f'{metric}.log', python)
+                          '--config', self.config_path, '--device', device] +
+                          (['--smoke'] if self.smoke_indices else []), scores / f'{metric}.log', python)
             finally:
                 available.put(device)
 
-        with ThreadPoolExecutor(max_workers=len(self.devices)) as pool:
+        with ThreadPoolExecutor(max_workers=len(devices)) as pool:
             list(pool.map(score, tasks))
+
+    def _summarize(self, output, model):
+        from .common import write_json
+
         self._run('summarize', ['--video-scores', output / 'vbench/scores', '--audio-scores',
-                  output / 'videogen_eval/scores', '--output', output / 'details.json'], output / 'summarize.log')
+                  output / 'videogen_eval/scores', '--output', output / 'details.json'] + (['--smoke'] if self.smoke_indices else []), output / 'summarize.log')
         report = read_json(output / 'details.json')
+        if self.smoke_indices:
+            return report
         row = summary_row(report, model)
         write_json(output / 'summary.json', row)
         with (output / 'metrics_summary.csv').open('w', newline='', encoding='utf-8-sig') as stream:

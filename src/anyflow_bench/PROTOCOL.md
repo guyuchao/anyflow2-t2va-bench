@@ -2,6 +2,8 @@
 
 协议版本：`Anyflow2-eval-v2`，通过 `anyflow-bench` 提供冻结 prompts、评分及汇总。
 
+当前分辨率配置为 **1280×704（横屏）**。历史 832×480 结果及其运行内协议快照保持原样；两种分辨率的分数应分开标注和比较。
+
 ## 1. 数据集与生成标准
 
 | 用途 | 冻结 prompt 文件 | 样本数 | seed |
@@ -9,7 +11,7 @@
 | 视频 Quality / Semantic / Total | [eval_caption_vbench_h3.json](prompts/eval_caption_vbench_h3.json) | 946 | 0–945 |
 | 音频美学、同步、跨模态对齐、JavisScore | [eval_caption_videogen_eval_h3.json](prompts/eval_caption_videogen_eval_h3.json) | 387 | 0–386 |
 
-所有模型使用相同的 `prompt` 字段生成，每条生成一次。宽 **832**、高 **480**，**124 frames，24 fps**，视频名义时长 `124/24 ≈ 5.166667 s`。每份数据集分别从 0 开始，`seed = sample_index`；VideoGen-Eval 的源 ID 730–1116 只是来源标识，不是 seed。
+所有模型使用相同的 `prompt` 字段生成，每条生成一次。宽 **1280**、高 **704**，**124 frames，24 fps**，视频名义时长 `124/24 ≈ 5.166667 s`。每份数据集分别从 0 开始，`seed = sample_index`；VideoGen-Eval 的源 ID 730–1116 只是来源标识，不是 seed。
 
 VBench 来自 AnyFlow commit `bf9195aa04b708a8cd9a7e742bb03265ec3a6c29` 的 `VBench_aug_full_info.json`。初版 H3 prompt 基于 `aug_prompt_en`。v2 对 81 条存在语义漂移或歧义的条目进行了修正，修正版视觉段以原始 VBench prompt 原文开头，再补充相容细节。其余 865 条生成文本保持不变。`augmented_prompt` 保留官方 AnyFlow 文本作对照；`h3_visual_prompt` 是当前实际视觉描述，不含新增音频。更改清单和哈希见 [prompt_corrections_v2.json](metadata/prompt_corrections_v2.json)。946 行包括 944 条唯一描述，重复行对为 `[495,748]` 和 `[503,746]`；保留全部行，各行独立 seed。源文本的中英文均保持原样。
 
