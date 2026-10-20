@@ -1,0 +1,22 @@
+{
+  "paths": {
+    "vbench_cache": "/path/to/checkpoints/vbench",
+    "audio_cache": "/path/to/checkpoints/audio",
+    "audiobox": "/path/to/checkpoints/audio/audiobox/checkpoint.pt",
+    "imagebind": "/path/to/checkpoints/audio/imagebind/imagebind_huge.pth",
+    "synchformer": "/path/to/checkpoints/audio/synchformer/checkpoints/24-01-04T16-39-21.pt",
+    "synchformer_config": "/path/to/checkpoints/audio/synchformer/configs/cfg-24-01-04T16-39-21.yaml",
+    "hf_home": "/path/to/checkpoints/audio/huggingface",
+    "torch_home": "/path/to/checkpoints/audio/torch",
+    "ffmpeg": "/path/to/media/bin/ffmpeg",
+    "ffprobe": "/path/to/media/bin/ffprobe"
+  },
+  "python": {
+    "vbench": "/path/to/vbench/bin/python",
+    "scene": "/path/to/scene/bin/python",
+    "audiobox": "/path/to/audio/bin/python",
+    "desync": "/path/to/audio/bin/python",
+    "imagebind": "/path/to/audio/bin/python",
+    "javis": "/path/to/javis/bin/python"
+  }
+}

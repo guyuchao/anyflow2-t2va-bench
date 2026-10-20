@@ -1,0 +1,51 @@
+CURRENT PROTOCOL: Anyflow2-eval-v2
+81 VBench prompts were corrected against original VBench constraints. Generation uses prompt; actual visual reference is h3_visual_prompt. augmented_prompt retains the UNMODIFIED upstream AnyFlow control text. See prompt_corrections_v2.json for changed IDs and hashes. VideoGen-Eval 387 official PDMD H3 prompts remain unchanged.
+
+HISTORICAL V1 SOURCE RECORD (not the current prompt hash or all current visual text):
+Evaluation prompt preparation status
+
+Protocol: width=832, height=480, num_frames=124, fps=24.
+Each dataset starts sample_index at 0; seed=sample_index.
+
+VideoGen-Eval: eval_caption_videogen_eval_h3.json, 387 records.
+The prompt field exactly preserves the official H3 rewrite, including literal backslash-n sequences present upstream.
+source_id retains the benchmark ID; it is not the sample index.
+All 387 local original and rewritten prompts matched official files by ID; order also matched.
+PDMD commit: 6b6e10635495a2d9b989fee393235d406d3840c4
+H3 source: https://raw.githubusercontent.com/ZeamoxWang/pdmd/6b6e10635495a2d9b989fee393235d406d3840c4/evaluation/data/vgeneval/prompts_vgeneval_h3pe_v2.jsonl
+H3 source SHA256: f8a3323d54a24f10129e1d77a379f0d40cdcd12469ac39bf52d07025bde73411
+Original source: https://raw.githubusercontent.com/ZeamoxWang/pdmd/6b6e10635495a2d9b989fee393235d406d3840c4/evaluation/data/vgeneval/prompts_vgeneval_t2v.jsonl
+Original source SHA256: bc104beb5b9f61cfee6bc0d857941bf9931460df0ac355c85b4f289829111b9b
+Output SHA256: 790000f26e595bd1e4d6cffe46233c0a28715b4f3172590441d538d7b8689366
+
+VBench: COMPLETE, eval_caption_vbench_h3.json, 946 records, seed 0-945.
+Protocol name: VBench / AnyFlow-augmented + H3 audiovisual adaptation.
+User-approved source: https://github.com/NVlabs/AnyFlow/blob/bf9195aa04b708a8cd9a7e742bb03265ec3a6c29/assets/data/meta/vbench/VBench_aug_full_info.json
+Pinned source copy: sources/VBench_aug_full_info.json
+Source SHA256: d81996f73498bb2e998a5c6ac2d8aa36061b160ec0c88b4e06086e445206e689
+Output SHA256: 37778f8b2ea4741f69664a4492888c868ff37a926358e031613000a852361917
+Source field: aug_prompt_en, retained VERBATIM once in integrated_multimodal_description, preceded by [Shot 1].
+Appended diegetic audio and overall_soundscape are derived from the augmented text. Non-diegetic music is retained only when requested by the source.
+Original prompt_en is stored as original_prompt. dimension and auxiliary_info are preserved for benchmark scoring and traceability.
+All 946 source rows and their order are retained. There are 944 unique descriptions; duplicate row pairs are [495,748] and [503,746].
+Duplicate descriptions share identical audio/prompt text but retain separate sample indices, seeds and metadata.
+Source multilingual text is preserved, including the 12 rows containing Chinese; newly generated audio descriptions are in English.
+H3 structure: integrated_multimodal_description, overall_soundscape, non_diegetic_music.
+Model: gcp/google/gemini-3.5-flash via NVIDIA inference API; temperature=0.
+Generation rules: audio_expansion_instructions.txt. Frozen individual outputs: audio_cache/.
+Per-request metadata: api_receipts.jsonl and review_api_receipts.jsonl. Earlier requests used default reasoning and max_tokens=8192; later requests used reasoning_effort=low and max_tokens=16384. Retry-only requests are not all represented in successful-request receipts.
+944 unique audio descriptions received a separate model review against the source, followed by targeted local review.
+88 unique records were corrected across these reviews, including removal of duplicate visual paragraphs, unsupported sound events, extra voices, and musical specificity.
+Per-item review records: audio_review/. Targeted final correction records: manual_audio_corrections.json.
+Full automated checks: validation_report.json (passed).
+Review is model-assisted plus targeted local inspection, not exhaustive human review of every audio description.
+
+Both final manifests use the AnyFlow-style top-level JSON array of objects with a prompt string, plus sampling and provenance fields.
+AnyFlow eval_caption_t2v.json contains 48 examples and was used only as the requested output-format reference.
+Read the prompt field directly for generation. For VBench scoring, use original_prompt and the original dimension/auxiliary_info metadata, not the rewritten audio text.
+This is a new audiovisual prompt protocol; historical AnyFlow results did not use these newly added audio descriptions.
+
+Re-export frozen VBench cache (no API calls when all 944 cache files exist):
+python evaluation_prompts/prepare_vbench_h3.py --limit 0
+Validate both final exports:
+python evaluation_prompts/validate_exports.py

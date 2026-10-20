@@ -1,0 +1,35 @@
+{
+  "modified_source_files": [
+    {
+      "file": "vendor/vabench/first_audiobox.py",
+      "source_sha256": "b3ebf8368a2d210e5399d9ca2184709477911791719fb5ea6fa8637345e8778b",
+      "runtime_sha256": "685f32e5082fa5a911c965e52b2bcadcc01e9fccf41f6ac2f2995b4423a95739"
+    },
+    {
+      "file": "vendor/vabench/second_imagebind.py",
+      "source_sha256": "209f022b7e0f2f6bd3c4664b69860eaf050cc95f52195da220c56a7b73519016",
+      "runtime_sha256": "84f613f219ace769fa2a101bedb7dc429402025b230cac02a434f6b616aa4655"
+    },
+    {
+      "file": "vendor/vbench/object_class.py",
+      "source_sha256": "8d4c4a7feee52503e3d27f8aba0ed467cbc356ed75da2598367b572237e05db2",
+      "runtime_sha256": "ca8a19c48ef984d8ebd3172cb1bcec18f703555ea56a21de61aa40413d561ed4"
+    },
+    {
+      "file": "vendor/vbench/color.py",
+      "source_sha256": "03baffc12508fd7ce6c70a227d6794bbc7152c24ba2d2c447a816974466db3d7",
+      "runtime_sha256": "036824db21639c76abb0ef3d9ea77762840117c9ed10cf29c3da9161299a2941"
+    }
+  ],
+  "changes": {
+    "vendor/vabench/first_audiobox.py": "Reject missing axis outputs instead of silently assigning zero; valid-result formula and rounding unchanged.",
+    "vendor/vabench/second_imagebind.py": "Strict checkpoint loading; propagate per-sample exceptions instead of returning three zeros.",
+    "vendor/vbench/object_class.py": "Propagate detector exceptions instead of converting inference failure into a failed object match.",
+    "vendor/vabench/utils.py": "Only load_json and load_dimension_info extracted; avoid downloading/loading unrelated VABench metrics.",
+    "vendor/javis_score/_imagebind_runtime": "Namespace contains actual copied model code rather than referring back to JavisDiT tree.",
+    "score.py": "Explicit manifests and local weights, native formula dispatch, deterministic evaluation RNG=42, WAV decoder compatibility, strict finite/count checks.",
+    "prepare.py": "Validate full media, extract native-rate PCM16 audio, stage human_action filenames, freeze visual/audio text references.",
+    ".venvs/scene": "Isolated Transformers 4.26.1 overlay for unmodified legacy Tag2Text. Shared environments unchanged.",
+    "vendor/vbench/color.py": "Preserve native conditional color denominator; emit explicit no_colored_target_detection rows for excluded clips and reject undefined all-excluded aggregates."
+  }
+}
