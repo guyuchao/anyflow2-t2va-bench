@@ -102,6 +102,8 @@ class AnyFlowBench:
                 self._run('prepare', ['--dataset', dataset, '--videos', samples_dir / dataset,
                           '--out', folder, '--config', self.config_path], folder / 'prepare.log')
             payload = verify_input(media, metrics[0])
+            if payload.get('video', {'width': 832, 'height': 480}) != self.config.get('video', {'width': 832, 'height': 480}):
+                raise ValueError('Prepared media resolution differs from config; use a new output directory')
             expected_paths = [str((samples_dir / dataset / f'{r["sample_index"]}.mp4').resolve())
                               for r in payload['records']]
             if [r['video_path'] for r in payload['records']] != expected_paths:
