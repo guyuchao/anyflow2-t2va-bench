@@ -15,14 +15,14 @@ The system must provide `git`, `curl`, `ffmpeg`, and `ffprobe`. Installing the p
 
 ### Metric dependencies
 
-Use a dedicated Python 3.10/3.11 environment for standalone evaluation. First install `torch`, `torchvision`, and `torchaudio` builds matching your hardware and CUDA version. Then install the requirements directly from this repository:
+The requirements target Transformers 5.14.1, matching the H3 environment. First install `torch`, `torchvision`, and `torchaudio` builds matching your hardware and CUDA version. Then install the requirements directly from this repository:
 
 ```bash
 python -m pip install "setuptools<81" wheel
 python -m pip install --no-build-isolation -r https://raw.githubusercontent.com/Orannue/Anyflow_T2VA_Bench/main/requirements.txt
 ```
 
-All Python metric dependencies are in [requirements.txt](requirements.txt), including OpenAI CLIP, legacy Tag2Text-compatible Transformers versions, and a pinned Detectron2 source revision. Detectron2 is compiled against the installed Torch, so install platform-matched Torch/torchvision/torchaudio first. Building CUDA extensions also requires a matching CUDA toolkit and compiler.
+All Python metric dependencies are in [requirements.txt](requirements.txt), including OpenAI CLIP, Transformers 5.14.1, and a pinned Detectron2 source revision. Detectron2 is compiled against the installed Torch, so install platform-matched Torch/torchvision/torchaudio first. Building CUDA extensions also requires a matching CUDA toolkit and compiler.
 
 ## Download metric weights
 
@@ -105,3 +105,5 @@ Summary columns are `model`, `total_video_quality`, `quality`, `semantic`, `audi
 Total Video Quality = 0.8 × Quality + 0.2 × Semantic. Audiobox Aesthetics = (PQ + CE + CU − PC) / 4. Lower DeSync is better; higher values are better for the other summary metrics.
 
 Rerunning identical inputs can reuse valid cached scores. Use a new output directory when changing the model, resolution, videos, evaluator code, or configuration.
+
+The bundled Tag2Text and Synchformer code adapts removed Transformers interfaces. Tag2Text retains its original beam-search ranking and cache behavior so upgrading Transformers does not redefine the scene metric.
