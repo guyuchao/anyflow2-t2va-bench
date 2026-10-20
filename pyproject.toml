@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anyflow-bench"
+version = "0.2.2"
+description = "Frozen AnyFlow H3 audiovisual benchmark and isolated metric runners"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+
+[project.scripts]
+anyflow-bench = "anyflow_bench.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["anyflow_bench"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+anyflow_bench = ["prompts/*", "metadata/*", "vendor/**/*", "PROTOCOL.md"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["**/__pycache__/*", "**/*.pyc"]

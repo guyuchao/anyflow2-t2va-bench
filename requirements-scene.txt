@@ -1,0 +1,4 @@
+# Isolated overlay on the VBench environment; preserve legacy Tag2Text generation API.
+transformers==4.26.1
+tokenizers==0.13.3
+huggingface-hub==0.25.2
