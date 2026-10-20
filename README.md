@@ -11,9 +11,18 @@ python -m pip install --no-deps --upgrade "git+https://github.com/Orannue/Anyflo
 python -m pip install huggingface_hub
 ```
 
-The system must provide `git`, `curl`, `ffmpeg`, and `ffprobe`. Installing this package does not install GPU metric dependencies or download model weights. Metric dependencies are listed in [requirements-metrics.txt](requirements-metrics.txt); OpenAI CLIP and a Detectron2 build compatible with your Torch/CUDA installation are also required.
+The system must provide `git`, `curl`, `ffmpeg`, and `ffprobe`. Installing the package does not install GPU metric dependencies or download model weights.
 
-**A single environment for all metrics has not yet been validated.** The legacy Tag2Text/scene dependencies in [requirements-scene.txt](requirements-scene.txt) may conflict with the Transformers version used by H3. Do not overwrite your training environment with those pinned versions without checking compatibility.
+### Metric dependencies
+
+Use a dedicated Python 3.10/3.11 environment for standalone evaluation. First install `torch`, `torchvision`, and `torchaudio` builds matching your hardware and CUDA version. Then install the requirements directly from this repository:
+
+```bash
+python -m pip install "setuptools<81" wheel
+python -m pip install --no-build-isolation -r https://raw.githubusercontent.com/Orannue/Anyflow_T2VA_Bench/main/requirements.txt
+```
+
+All Python metric dependencies are in [requirements.txt](requirements.txt), including OpenAI CLIP, legacy Tag2Text-compatible Transformers versions, and a pinned Detectron2 source revision. Detectron2 is compiled against the installed Torch, so install platform-matched Torch/torchvision/torchaudio first. Building CUDA extensions also requires a matching CUDA toolkit and compiler.
 
 ## Download metric weights
 

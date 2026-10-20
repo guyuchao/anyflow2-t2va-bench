@@ -1,2 +1,2 @@
-include requirements-metrics.txt requirements-scene.txt
+include requirements.txt
 include configs/runtime.example.json
