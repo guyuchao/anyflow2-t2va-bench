@@ -1,6 +1,7 @@
 """CPU-only public API; each GPU metric runs in its configured interpreter."""
 import csv
 import os
+import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from queue import Queue
@@ -36,9 +37,16 @@ class AnyFlowBench:
     Existing scores are reusable only for identical inputs, config, and package code.
     """
 
-    def __init__(self, config, devices=('cuda:0',)):
-        self.config_path = Path(config).resolve()
-        self.config = load_config(self.config_path)
+    def __init__(self, config=None, devices=('cuda:0',), cache_dir='experiments/pretrained_models', width=832, height=480):
+        self.config_path = Path(config).resolve() if config is not None else None
+        if config is not None:
+            self.config = load_config(self.config_path)
+        else:
+            from .assets import model_paths
+            paths = model_paths(cache_dir)
+            paths.update(ffmpeg=shutil.which('ffmpeg'), ffprobe=shutil.which('ffprobe'))
+            self.config = {'paths': paths, 'python': {'vbench': sys.executable},
+                           'video': {'width': width, 'height': height}}
         self.devices = tuple(devices)
         if not self.devices or len(set(self.devices)) != len(self.devices):
             raise ValueError('Provide at least one distinct scoring device')
@@ -89,6 +97,9 @@ class AnyFlowBench:
         signature = {str(p.relative_to(ROOT)): sha256(p) for p in sorted(ROOT.rglob('*'))
                      if p.is_file() and p.suffix in ('.py', '.json', '.yaml')}
         from .common import write_json
+        if self.config_path is None:
+            self.config_path = output / 'runtime.json'
+            write_json(self.config_path, self.config)
         source_record = output / 'evaluator_sources.json'
         if source_record.exists() and read_json(source_record) != signature:
             raise ValueError('Evaluator code or prompts changed; use a new output directory')

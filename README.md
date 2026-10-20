@@ -1,94 +1,103 @@
-# anyflow-bench
+# AnyFlow T2VA Bench
 
-Standalone package: https://github.com/Orannue/Anyflow_T2VA_Bench
+用于已生成音视频的评测，包含 VBench quality/semantic、Audiobox Aesthetics、ImageBind AV/AT、DeSync 和 Javis。
 
-Install the benchmark frontend directly from this repository (model and metric environments remain separate):
+## 1. 安装
 
-```bash
-python -m pip install --no-deps "git+https://github.com/Orannue/Anyflow_T2VA_Bench.git@main"
-```
-
-This is a standalone Git repository, separate from FAR-Dev. Run the installation commands
-from this repository root. FAR-Dev depends on the installed package through its evaluation adapter.
-
-Pip-installable evaluation package for the frozen AnyFlow H3 audiovisual protocol:
-946 AnyFlow-augmented VBench-H3 prompts and 387 official PDMD VideoGen-Eval H3 prompts.
-Generation is 832×480, 124 frames at 24 fps, one sample per prompt, with `seed = sample_index`
-starting at zero independently for each set. Generation itself belongs to the caller (FAR-Dev).
+在已有 PyTorch/CUDA 环境中执行：
 
 ```bash
-pip install .
+git clone https://github.com/Orannue/Anyflow_T2VA_Bench.git
+cd Anyflow_T2VA_Bench
+python -m pip install --no-deps .
+python -m pip install huggingface_hub
 ```
 
-The public API and prompt loading use only the Python standard library. GPU scoring uses
-explicit per-metric Python interpreters from a runtime JSON, so installing this package
-in a training environment does not replace its PyTorch or Transformers. The package includes
-all extracted scoring source and both frozen prompt files, but no checkpoints or virtualenvs.
-It can also be installed from a built wheel or with `pip install -e .`.
+系统需安装 `git`、`curl`、`ffmpeg` 和 `ffprobe`。包本身不自动安装 GPU 指标依赖；依赖清单见 `requirements-metrics.txt`，另外需要 OpenAI CLIP 和匹配 Torch/CUDA 的 Detectron2。
+
+**单环境兼容性尚未完成验证。** 旧版 Tag2Text/scene 依赖见 `requirements-scene.txt`，其中 Transformers 版本与 H3 环境可能冲突，不要直接覆盖训练环境。下载权重不等于完成指标环境安装。
+
+## 2. 下载指标权重
+
+切换到使用 benchmark 的项目根目录（例如 FAR），执行：
+
+```bash
+python -m anyflow_bench.download --cache-dir experiments/pretrained_models
+```
+
+下载脚本：[`src/anyflow_bench/download.py`](src/anyflow_bench/download.py)。使用上游公开下载地址，已有文件会跳过；各权重遵循其上游许可。
+
+下载后的结构：
+
+```text
+experiments/pretrained_models/
+├── vbench/                 # DINO、CLIP、AMT、RAFT、MUSIQ、GRiT、UMT、Tag2Text、ViCLIP等
+└── vabench/
+    ├── audiobox/checkpoint.pt
+    ├── imagebind/imagebind_huge.pth
+    ├── synchformer/
+    │   ├── checkpoints/24-01-04T16-39-21.pt
+    │   └── configs/cfg-24-01-04T16-39-21.yaml
+    └── huggingface/hub/    # GRiT/Tag2Text使用的BERT缓存
+```
+
+Javis 复用 ImageBind，不需要额外 checkpoint。此命令只下载评测资源，不下载 MiniMax-H3 或 LoRA 生成模型。
+
+## 3. 获取 prompts 并生成视频
 
 ```python
-from anyflow_bench import AnyFlowBench, generation_samples
+from anyflow_bench import generation_samples
 
-samples = generation_samples()  # 1333 records: prompt, benchmark, seed, video_path, ...
-# Generate and mux each prompt to samples/{record['video_path']} with an audio track.
-result = AnyFlowBench("runtime.json", devices=["cuda:0", "cuda:1"]).evaluate(
-    samples_dir="samples", output_dir="evaluation", model="my-model-4step"
+samples = generation_samples()
+for sample in samples:
+    prompt = sample['prompt']
+    seed = sample['seed']
+    video_path = sample['video_path']
+    # 调用自己的生成模型，并按 video_path 保存带音轨的 MP4。
+```
+
+包含 VBench 946 条、PDMD VideoGen-Eval 387 条。每套数据集的 seed 独立从 0 开始；生成使用完整 H3 prompt，VBench semantic 使用原始 VBench 文本和标签。
+
+文件布局：
+
+```text
+samples/
+├── vbench/0.mp4 ... 945.mp4
+└── videogen_eval/0.mp4 ... 386.mp4
+```
+
+输入需要带音轨，124 帧、24 FPS；分辨率由调用参数指定。不同推理步数使用独立 samples 和评测输出目录。
+
+## 4. 运行评测
+
+```python
+from anyflow_bench import AnyFlowBench
+
+bench = AnyFlowBench(
+    cache_dir='experiments/pretrained_models',
+    devices=['cuda:0', 'cuda:1', 'cuda:2', 'cuda:3'],
+    width=1280,
+    height=704,
 )
+result = bench.evaluate(
+    samples_dir='results/step4/samples',
+    output_dir='results/step4/evaluation',
+    model='my_model_step4',
+)
+print(result)
 ```
 
-Or score existing samples:
+`width/height` 应与生成 config 一致。默认使用当前 Python；无需手写 runtime JSON。库会在输出目录记录运行配置、逐样本分数和日志。
 
-```bash
-anyflow-bench --config runtime.json --samples samples --output evaluation --model my-model-4step --devices cuda:0 cuda:1
-```
+主要输出：
 
-Each GPU runs one scorer at a time; the process pool uses all requested devices. Each scorer
-receives the vendored modules from this installation, even if its Python environment does
-not have `anyflow-bench` installed. `scene` uses a separate Transformers 4.26.1 runtime;
-see `requirements-scene.txt`. The other scoring dependencies are in `requirements-metrics.txt`.
-These requirements describe scoring environments, not the minimal frontend installation.
-Use matched torch/torchvision/torchaudio wheels, OpenAI CLIP and a platform-appropriate
-detectron2 build; the latter is required by GRiT. An existing working set of environments can
-be reused. Weights are supplied locally and model downloads are disabled during scoring.
+- `metrics_summary.csv`：一行汇总指标。
+- `summary.json`：相同汇总的 JSON。
+- `details.json`：分项汇总。
+- `vbench/scores/`、`videogen_eval/scores/`：逐指标、逐样本结果。
 
-Copy `configs/runtime.example.json` to `configs/runtime.local.json` and configure its
-`paths` and `python` entries. Relative paths are resolved against that JSON's directory,
-not the current working directory. FFmpeg and FFprobe must be installed; their directory
-is placed on the worker PATH. Checkpoints include DINO, CLIP, AMT, RAFT, MUSIQ, GRiT, UMT,
-Tag2Text/BERT, ViCLIP, Audiobox, ImageBind and Synchformer. Runtime environments and weight
-versions must match the intended evaluation protocol; pip installation alone does not
-install GPU backends or download these assets.
+汇总列为 `model`、`total_video_quality`、`quality`、`semantic`、`audio_aesthetics`、`imagebind_AV`、`desync_seconds`、`javis_score`、`imagebind_AT`。
 
-Outputs:
+Total Video Quality = 0.8 × Quality + 0.2 × Semantic。Audiobox Aesthetics = (PQ + CE + CU − PC) / 4。DeSync 越低越好，其余汇总指标越高越好。
 
-- `summary.json` and `metrics_summary.csv`: model plus eight metrics in the agreed order.
-- `details.json`: complete scientific aggregation, including PQ/CE/CU/PC and 16 video dimensions.
-- `{vbench,videogen_eval}/scores/`: per-metric/per-sample results and logs.
-- `evaluator_sources.json`: installed implementation and resource hashes for safe resume.
-
-The final columns are `total_video_quality`, `quality`, `semantic`, `audio_aesthetics`,
-`imagebind_AV`, `desync_seconds`, `javis_score`, `imagebind_AT`.
-The three video summaries use percent; others retain native units. Lower DeSync is better.
-The package has no IS metric. Incomplete, stale, or smoke results cannot become a full summary.
-Re-running with the same inputs/config/code resumes completed metrics; changed inputs/config/code
-require a new output directory. Failed partial scorer outputs are not treated as complete.
-
-See the installed `anyflow_bench/PROTOCOL.md` for formulas and provenance, and
-FAR-Dev's `docs/anyflow_av_bench.md` for the generation integration. Third-party source
-retains its own licenses in `vendor/`; the top-level license covers the integration code.
-
-## Tests and build
-
-```bash
-python -m pip install -e .
-python -m unittest discover -s tests -v
-python -m pip wheel --no-deps . -w dist
-```
-
-## Prompt revision v2
-
-Version 0.2.0 freezes 81 corrected VBench H3 prompts, preserving original benchmark constraints and all seeds, indices and dimensions. The other 865 VBench prompts and all 387 official PDMD prompts are unchanged. `augmented_prompt` remains the upstream AnyFlow control; `h3_visual_prompt` is the actual final visual text without added audio. See `metadata/prompt_corrections_v2.json` in the installed package for the exact IDs/hashes. Re-evaluate previous results against this protocol; stale v1 aggregates are not reusable.
-
-## Installed worker isolation (0.2.2)
-
-Metric subprocesses import only the benchmark package through a temporary package link. The frontend environment's entire site-packages is never added to their PYTHONPATH. This preserves each configured interpreter's own Torch/Transformers dependencies. Numerical scorer code, prompts and aggregation are unchanged from0.2.1. Scores from a previously contaminated installed-package run must be recomputed in a new output directory.
+重新运行相同输入可复用有效缓存；更换模型、分辨率、视频、评测代码或配置时使用新的输出目录。

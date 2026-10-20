@@ -55,6 +55,15 @@ class BenchmarkTests(unittest.TestCase):
         with self.assertRaises(StopIteration):
             check_video(info, True)
 
+    def test_default_cache_layout_without_runtime_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bench = AnyFlowBench(cache_dir=folder, width=1280, height=704)
+            self.assertIsNone(bench.config_path)
+            self.assertEqual(bench.config['paths']['audiobox'], str(Path(folder) / 'vabench/audiobox/checkpoint.pt'))
+            self.assertEqual(bench.config['video'], {'width': 1280, 'height': 704})
+            self.assertEqual(bench.config['python'], {'vbench': sys.executable})
+            self.assertEqual(list(Path(folder).iterdir()), [])
+
     def test_configured_resolution(self):
         info = {'streams': [
             {'codec_type': 'video', 'width': 1280, 'height': 704,
