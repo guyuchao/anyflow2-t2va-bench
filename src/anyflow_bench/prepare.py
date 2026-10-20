@@ -7,10 +7,10 @@ import subprocess
 from .common import ROOT, PROMPTS, audio_reference, load_config, load_prompts, read_json, sha256, write_json
 
 
-def check_video(info, require_audio):
+def check_video(info, require_audio, width=832, height=480):
     video = next(s for s in info['streams'] if s['codec_type'] == 'video')
-    if (int(video['width']), int(video['height'])) != (832, 480):
-        raise ValueError('Expected width=832, height=480')
+    if (int(video['width']), int(video['height'])) != (width, height):
+        raise ValueError(f'Expected width={width}, height={height}')
     if int(video['nb_read_frames']) != 124 or Fraction(video['avg_frame_rate']) != 24:
         raise ValueError('Expected 124 frames at 24 fps')
     if require_audio:
@@ -48,7 +48,7 @@ def main():
         info = __import__('json').loads(subprocess.check_output([
             config['paths']['ffprobe'], '-v', 'error', '-count_frames', '-show_streams', '-show_format',
             '-of', 'json', str(video)], text=True))
-        check_video(info, require_audio=True)
+        check_video(info, require_audio=True, **config.get('video', {}))
         record = {'sample_index': i, 'seed': i, 'source_id': row['source_id'],
                   'video_path': str(video), 'video_sha256': sha256(video)}
         if args.dataset == 'vbench':
@@ -78,7 +78,7 @@ def main():
             record.update(audio_path=str(audio), audio_sha256=sha256(audio),
                           prompt_vision=row['original_prompt'], prompt_audio=audio_reference(row['prompt']))
         records.append(record)
-    payload = {'dataset': args.dataset, 'prompt_sha256': sha256(ROOT / 'prompts' / PROMPTS[args.dataset]),
+    payload = {'video': config.get('video', {'width': 832, 'height': 480}), 'dataset': args.dataset, 'prompt_sha256': sha256(ROOT / 'prompts' / PROMPTS[args.dataset]),
                'records': records, 'mode': 'smoke' if args.smoke_indices else 'full',
                'sample_indices': [r['sample_index'] for r in rows]}
     if infos:

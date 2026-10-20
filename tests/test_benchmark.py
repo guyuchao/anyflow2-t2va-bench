@@ -55,6 +55,17 @@ class BenchmarkTests(unittest.TestCase):
         with self.assertRaises(StopIteration):
             check_video(info, True)
 
+    def test_configured_resolution(self):
+        info = {'streams': [
+            {'codec_type': 'video', 'width': 1280, 'height': 704,
+             'nb_read_frames': '124', 'avg_frame_rate': '24/1'},
+            {'codec_type': 'audio', 'duration': '5.167'}], 'format': {'duration': '5.167'}}
+        check_video(info, True, width=1280, height=704)
+        with self.assertRaises(ValueError):
+            check_video(info, True, width=832, height=480)
+        with self.assertRaises(ValueError):
+            check_video(info, True, width=704, height=1280)
+
     def test_video_formula_and_eight_column_summary(self):
         totals = video_totals({k: 1.0 for k in QUALITY + SEMANTIC})
         self.assertAlmostEqual(totals['total_video_quality'], 1.)
