@@ -2,35 +2,31 @@
 
 Evaluate generated audiovisual clips with VBench quality/semantic, Audiobox Aesthetics, ImageBind AV/AT, DeSync, and Javis.
 
-## Installation
+## Install and download metric weights
 
-Install directly into an existing PyTorch/CUDA environment. No manual clone is required:
+Run the complete block below from your project root (for example, FAR), in an existing H3/PyTorch environment. No manual clone or local benchmark checkout is required. Install hardware-compatible `torch`, `torchvision`, and `torchaudio` first; the system must provide `git`, `curl`, `ffmpeg`, `ffprobe`, and a compiler for Detectron2. CUDA extension builds require a matching CUDA toolkit.
 
 ```bash
+set -e
+
+# Install the benchmark directly from GitHub.
 python -m pip install --no-deps --upgrade "git+https://github.com/Orannue/Anyflow_T2VA_Bench.git"
-python -m pip install huggingface_hub
-```
 
-The system must provide `git`, `curl`, `ffmpeg`, and `ffprobe`. Installing the package does not install GPU metric dependencies or download model weights.
-
-### Metric dependencies
-
-The requirements target Transformers 5.14.1, matching the H3 environment. First install `torch`, `torchvision`, and `torchaudio` builds matching your hardware and CUDA version. Then install the requirements directly from this repository:
-
-```bash
-python -m pip install "setuptools<81" wheel
+# Install build tools and all metric dependencies from the remote requirements file.
+python -m pip install "setuptools<81" wheel ninja
 python -m pip install --no-build-isolation -r https://raw.githubusercontent.com/Orannue/Anyflow_T2VA_Bench/main/requirements.txt
+
+# Fetch the download script from GitHub and download weights into the project.
+mkdir -p .cache/anyflow-bench
+curl --fail --location --retry 3 \
+  https://raw.githubusercontent.com/Orannue/Anyflow_T2VA_Bench/main/src/anyflow_bench/download.py \
+  --output .cache/anyflow-bench/download.py
+python .cache/anyflow-bench/download.py --cache-dir experiments/pretrained_models
 ```
 
-All Python metric dependencies are in [requirements.txt](requirements.txt), including OpenAI CLIP, Transformers 5.14.1, and a pinned Detectron2 source revision. Detectron2 is compiled against the installed Torch, so install platform-matched Torch/torchvision/torchaudio first. Building CUDA extensions also requires a matching CUDA toolkit and compiler.
+The requirements target Transformers 5.14.1, matching the H3 environment. All Python metric dependencies are listed in [requirements.txt](requirements.txt), including OpenAI CLIP and a pinned Detectron2 source revision. Detectron2 is compiled against the installed Torch.
 
-## Download metric weights
-
-Run this command from your project root, such as the FAR repository:
-
-```bash
-python -m anyflow_bench.download --cache-dir experiments/pretrained_models
-```
+The remote-script command above is equivalent to `python -m anyflow_bench.download --cache-dir experiments/pretrained_models` after installation. The module command also downloads weights from remote sources; it does not require a local repository checkout.
 
 The [download script](src/anyflow_bench/download.py) uses public upstream sources and skips existing files. Each checkpoint remains subject to its upstream license.
 
@@ -80,8 +76,8 @@ from anyflow_bench import AnyFlowBench
 bench = AnyFlowBench(
     cache_dir='experiments/pretrained_models',
     devices=['cuda:0', 'cuda:1', 'cuda:2', 'cuda:3'],
-    width=1280,
-    height=704,
+    width=832,
+    height=480,
 )
 result = bench.evaluate(
     samples_dir='results/step4/samples',
