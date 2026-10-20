@@ -1,0 +1,42 @@
+# Standalone metric environment, Python 3.10/3.11; not the H3 training environment.
+# First install hardware-compatible torch/torchvision/torchaudio, setuptools<81 and wheel.
+# Then: python -m pip install --no-build-isolation -r requirements.txt
+# Detectron2 builds against the installed Torch/CUDA.
+# Full single-environment GPU evaluation has not yet been validated.
+torch
+torchvision
+torchaudio
+numpy>=1.24,<2
+soundfile
+opencv-python<4.12
+Pillow
+decord==0.6.0
+pytorchvideo==0.1.5
+einops
+timm>=0.9,<=1.0.12
+omegaconf
+scipy
+scikit-learn
+matplotlib
+ftfy
+regex
+setuptools<81
+audiobox_aesthetics==0.0.4
+pyiqa==0.1.10
+fairscale
+iopath
+easydict
+fvcore
+av
+tqdm
+boto3
+lvis
+imageio
+wandb
+yacs
+requests
+clip @ git+https://github.com/openai/CLIP.git
+transformers==4.26.1
+tokenizers==0.13.3
+huggingface-hub==0.25.2
+detectron2 @ git+https://github.com/facebookresearch/detectron2.git@fd27788985af0f4ca800bca563acdb700bb890e2
