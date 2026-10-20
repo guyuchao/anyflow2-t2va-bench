@@ -1,64 +1,59 @@
 # AnyFlow T2VA Bench
 
-用于已生成音视频的评测，包含 VBench quality/semantic、Audiobox Aesthetics、ImageBind AV/AT、DeSync 和 Javis。
+Evaluate generated audiovisual clips with VBench quality/semantic, Audiobox Aesthetics, ImageBind AV/AT, DeSync, and Javis.
 
-## 1. 安装
+## Installation
 
-在已有 PyTorch/CUDA 环境中执行：
+Install directly into an existing PyTorch/CUDA environment. No manual clone is required:
 
 ```bash
-git clone https://github.com/Orannue/Anyflow_T2VA_Bench.git
-cd Anyflow_T2VA_Bench
-python -m pip install --no-deps .
+python -m pip install --no-deps --upgrade "git+https://github.com/Orannue/Anyflow_T2VA_Bench.git"
 python -m pip install huggingface_hub
 ```
 
-系统需安装 `git`、`curl`、`ffmpeg` 和 `ffprobe`。包本身不自动安装 GPU 指标依赖；依赖清单见 `requirements-metrics.txt`，另外需要 OpenAI CLIP 和匹配 Torch/CUDA 的 Detectron2。
+The system must provide `git`, `curl`, `ffmpeg`, and `ffprobe`. Installing this package does not install GPU metric dependencies or download model weights. Metric dependencies are listed in [requirements-metrics.txt](requirements-metrics.txt); OpenAI CLIP and a Detectron2 build compatible with your Torch/CUDA installation are also required.
 
-**单环境兼容性尚未完成验证。** 旧版 Tag2Text/scene 依赖见 `requirements-scene.txt`，其中 Transformers 版本与 H3 环境可能冲突，不要直接覆盖训练环境。下载权重不等于完成指标环境安装。
+**A single environment for all metrics has not yet been validated.** The legacy Tag2Text/scene dependencies in [requirements-scene.txt](requirements-scene.txt) may conflict with the Transformers version used by H3. Do not overwrite your training environment with those pinned versions without checking compatibility.
 
-## 2. 下载指标权重
+## Download metric weights
 
-切换到使用 benchmark 的项目根目录（例如 FAR），执行：
+Run this command from your project root, such as the FAR repository:
 
 ```bash
 python -m anyflow_bench.download --cache-dir experiments/pretrained_models
 ```
 
-下载脚本：[`src/anyflow_bench/download.py`](src/anyflow_bench/download.py)。使用上游公开下载地址，已有文件会跳过；各权重遵循其上游许可。
-
-下载后的结构：
+The [download script](src/anyflow_bench/download.py) uses public upstream sources and skips existing files. Each checkpoint remains subject to its upstream license.
 
 ```text
 experiments/pretrained_models/
-├── vbench/                 # DINO、CLIP、AMT、RAFT、MUSIQ、GRiT、UMT、Tag2Text、ViCLIP等
+├── vbench/                 # DINO, CLIP, AMT, RAFT, MUSIQ, GRiT, UMT, Tag2Text, ViCLIP, etc.
 └── vabench/
     ├── audiobox/checkpoint.pt
     ├── imagebind/imagebind_huge.pth
     ├── synchformer/
     │   ├── checkpoints/24-01-04T16-39-21.pt
     │   └── configs/cfg-24-01-04T16-39-21.yaml
-    └── huggingface/hub/    # GRiT/Tag2Text使用的BERT缓存
+    └── huggingface/hub/    # BERT cache used by GRiT and Tag2Text
 ```
 
-Javis 复用 ImageBind，不需要额外 checkpoint。此命令只下载评测资源，不下载 MiniMax-H3 或 LoRA 生成模型。
+Javis reuses ImageBind and requires no separate checkpoint. This command downloads evaluation assets only, not MiniMax-H3 or generation LoRAs.
 
-## 3. 获取 prompts 并生成视频
+## Generate benchmark samples
 
 ```python
 from anyflow_bench import generation_samples
 
-samples = generation_samples()
-for sample in samples:
+for sample in generation_samples():
     prompt = sample['prompt']
     seed = sample['seed']
     video_path = sample['video_path']
-    # 调用自己的生成模型，并按 video_path 保存带音轨的 MP4。
+    # Run your generation model and save an MP4 with audio at video_path.
 ```
 
-包含 VBench 946 条、PDMD VideoGen-Eval 387 条。每套数据集的 seed 独立从 0 开始；生成使用完整 H3 prompt，VBench semantic 使用原始 VBench 文本和标签。
+The benchmark contains 946 VBench prompts and 387 PDMD VideoGen-Eval prompts. Seeds start at zero independently for each dataset. Generation uses the full H3 prompt; VBench semantic evaluation uses the original VBench text and labels.
 
-文件布局：
+Save clips in this layout:
 
 ```text
 samples/
@@ -66,9 +61,9 @@ samples/
 └── videogen_eval/0.mp4 ... 386.mp4
 ```
 
-输入需要带音轨，124 帧、24 FPS；分辨率由调用参数指定。不同推理步数使用独立 samples 和评测输出目录。
+Inputs must contain audio and have 124 frames at 24 FPS. Resolution is specified when constructing the evaluator. Use separate sample and evaluation directories for each inference step count.
 
-## 4. 运行评测
+## Run evaluation
 
 ```python
 from anyflow_bench import AnyFlowBench
@@ -87,17 +82,17 @@ result = bench.evaluate(
 print(result)
 ```
 
-`width/height` 应与生成 config 一致。默认使用当前 Python；无需手写 runtime JSON。库会在输出目录记录运行配置、逐样本分数和日志。
+Set `width` and `height` to match your generation config. Metric workers use the current Python interpreter by default. No manually written runtime JSON is required; the library records the runtime configuration internally.
 
-主要输出：
+Outputs include:
 
-- `metrics_summary.csv`：一行汇总指标。
-- `summary.json`：相同汇总的 JSON。
-- `details.json`：分项汇总。
-- `vbench/scores/`、`videogen_eval/scores/`：逐指标、逐样本结果。
+- `metrics_summary.csv`: one summary row.
+- `summary.json`: the same summary in JSON format.
+- `details.json`: detailed aggregate scores.
+- `vbench/scores/` and `videogen_eval/scores/`: per-metric and per-sample results.
 
-汇总列为 `model`、`total_video_quality`、`quality`、`semantic`、`audio_aesthetics`、`imagebind_AV`、`desync_seconds`、`javis_score`、`imagebind_AT`。
+Summary columns are `model`, `total_video_quality`, `quality`, `semantic`, `audio_aesthetics`, `imagebind_AV`, `desync_seconds`, `javis_score`, and `imagebind_AT`.
 
-Total Video Quality = 0.8 × Quality + 0.2 × Semantic。Audiobox Aesthetics = (PQ + CE + CU − PC) / 4。DeSync 越低越好，其余汇总指标越高越好。
+Total Video Quality = 0.8 × Quality + 0.2 × Semantic. Audiobox Aesthetics = (PQ + CE + CU − PC) / 4. Lower DeSync is better; higher values are better for the other summary metrics.
 
-重新运行相同输入可复用有效缓存；更换模型、分辨率、视频、评测代码或配置时使用新的输出目录。
+Rerunning identical inputs can reuse valid cached scores. Use a new output directory when changing the model, resolution, videos, evaluator code, or configuration.
