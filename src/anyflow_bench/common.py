@@ -82,6 +82,15 @@ def load_prompts(dataset):
     return rows
 
 
+def expanded_prompts(dataset, samples_per_prompt=1):
+    if not isinstance(samples_per_prompt, int) or isinstance(samples_per_prompt, bool) or samples_per_prompt < 1:
+        raise ValueError('samples_per_prompt must be a positive integer')
+    repeats = samples_per_prompt if dataset == 'vbench' else 1
+    return [dict(row, prompt_index=row['sample_index'], repeat_index=j,
+                 sample_index=row['sample_index'] * repeats + j, seed=row['sample_index'] * repeats + j)
+            for row in load_prompts(dataset) for j in range(repeats)]
+
+
 def load_config(path):
     path = Path(path).resolve()
     config = read_json(path)
@@ -100,14 +109,22 @@ def verify_input(path, metric, allow_smoke=False):
     smoke = payload.get('mode', 'full') == 'smoke'
     if smoke != allow_smoke:
         raise ValueError('Smoke inputs require explicit --smoke; full inputs must omit it')
-    indices = payload.get('sample_indices') if smoke else list(range(COUNTS[dataset]))
-    if not indices or indices != sorted(set(indices)) or any(not isinstance(i, int) or not 0 <= i < COUNTS[dataset] for i in indices):
+    repeats = payload.get('samples_per_prompt', 1)
+    if not isinstance(repeats, int) or repeats < 1 or (dataset != 'vbench' and repeats != 1):
+        raise ValueError('Invalid samples_per_prompt')
+    count = COUNTS[dataset] * repeats
+    indices = payload.get('sample_indices') if smoke else list(range(count))
+    if not indices or indices != sorted(set(indices)) or any(not isinstance(i, int) or not 0 <= i < count for i in indices):
         raise ValueError('Invalid sample selection')
+    if repeats > 1 and indices != [i * repeats + j for i in sorted({n // repeats for n in indices}) for j in range(repeats)]:
+        raise ValueError('Every selected prompt requires all repeated samples')
     if len(rows) != len(indices) or [r['sample_index'] for r in rows] != indices:
         raise ValueError('Missing, reordered or duplicated samples')
     if payload['prompt_sha256'] != sha256(ROOT / 'prompts' / PROMPTS[dataset]):
         raise ValueError('Prompt manifest changed since preparation')
     for row in rows:
+        if row.get('seed', row['sample_index']) != row['sample_index'] or row.get('prompt_index', row['sample_index']) != row['sample_index'] // repeats:
+            raise ValueError('Sample seed or prompt mapping changed')
         for kind in (['video'] if dataset == 'vbench' else ['video', 'audio']):
             if sha256(row[kind + '_path']) != row[kind + '_sha256']:
                 raise ValueError(f'Media changed after preparation: {row[kind + "_path"]}')
