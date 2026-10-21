@@ -1,0 +1,457 @@
+{
+  "metadata": {
+    "model": "MiniMaxAI/MiniMax-H3",
+    "run": "minimax_h3_base32_v2_20261019",
+    "lora_loaded": false,
+    "width": 832,
+    "height": 480,
+    "num_frames": 124,
+    "fps": 24,
+    "steps": 32,
+    "actual_transformer_forwards": 32,
+    "dtype": "bfloat16",
+    "attention_backend": "native",
+    "benchmark_version": "0.2.1",
+    "prompt_revision": "AnyFlow2-v2",
+    "video_shift": 12.0,
+    "audio_shift": 3.0,
+    "checkpoint_fingerprint": "6a89bc90d4d4f0e09d5a61a5aaee1011ec56f0e5f75d1445316695332fdcb6d0",
+    "source_release_url": "https://huggingface.co/datasets/Orannue/data_vertical/tree/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019",
+    "source_scores": {
+      "per_sample_video.csv": {
+        "url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/per_sample_video.csv",
+        "sha256": "f10ca89029598e939caae8b9691145b0637b2f028d21966508771d16ba9ebb8e"
+      },
+      "per_sample_audio.csv": {
+        "url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/per_sample_audio.csv",
+        "sha256": "b1e11a787209c087f86b0641570aff81b311529784495a5acc8c8f96ccd0f829"
+      }
+    },
+    "selection": "Smallest available unused dataset-local ID per VBench dimension in documented metric order; VideoGen-Eval IDs 0–3. Selected by coverage, not scores.",
+    "raw_value_note": "Native per-sample metric scale; booleans retained as True/False strings. No per-clip aggregate quality/semantic score is inferred."
+  },
+  "samples": [
+    {
+      "benchmark": "vbench",
+      "sample_index": 257,
+      "source_id": "257",
+      "seed": 257,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "a person swimming in ocean",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A person swimming in the vast, crystal-clear ocean waters. The swimmer is a tall, athletic woman with shoulder-length wavy brown hair and freckles across her nose and cheeks. She wears a lightweight, sleeveless swimsuit in a pastel blue color with subtle floral prints, contrasting against her olive-toned skin. Her hair flows freely behind her as she strokes the water, her face set in a determined expression. The ocean is a deep shade of turquoise, with gentle waves gently lapping at the shore. Seagulls fly overhead, their wings glinting in the sunlight. The background features distant islands and sandy beaches, creating a serene and tranquil atmosphere. The swimmer pauses momentarily to take a breath, her arms and legs moving gracefully in unison. Soft underwater lighting illuminates the scene, casting a warm glow on the water and the surrounding scenery. Medium shot, side profile view, capturing the essence of the swimmer's journey through the ocean. Rhythmic splashing and water sloshing as the woman strokes through the ocean, followed by a soft, audible breath. Distant, faint cries of seagulls echo from above.\n\noverall_soundscape: The continuous, gentle lapping of ocean waves and the muffled, low-frequency underwater hum of the sea.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/257.mp4",
+      "video_sha256": "b604446898c27861ad37ed0dae3f60081f8bde9c09e1d1f967da31540738b520",
+      "raw_scores": {
+        "subject_consistency": "0.9091102022950243",
+        "motion_smoothness": "0.9808434866191993",
+        "dynamic_degree": "True"
+      },
+      "coverage_metric": "subject_consistency"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 776,
+      "source_id": "776",
+      "seed": 776,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "alley",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] CG game concept digital art, a narrow alleyway filled with dimly lit lanterns hanging from the ceiling. The walls are adorned with ancient graffiti and murals, creating a mysterious and eerie atmosphere. In the center of the alley, a lone figure stands, a hooded man with piercing eyes. He is wearing a tattered cloak and carrying a wooden staff. The ground is littered with broken pottery and debris. Shadows dance along the walls as he gazes intently at something unseen. The sky outside is overcast, casting a gloomy hue over the scene. Low-angle, high contrast lighting emphasizing the man's silhouette. Close-up, medium shot of the hooded figure.\n\noverall_soundscape: A quiet, eerie alleyway ambience with a low, hollow wind whistling through the narrow passage and the faint creaking of hanging lanterns.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/776.mp4",
+      "video_sha256": "87999f89cfbb7ba927234bbe64c09571ded0c68191242289f785dc38496c95f7",
+      "raw_scores": {
+        "background_consistency": "0.9604115059705285",
+        "scene": "1.0"
+      },
+      "coverage_metric": "background_consistency"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 258,
+      "source_id": "258",
+      "seed": 258,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "a person giving a presentation to a room full of colleagues",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] CG animation digital art, a professional-looking individual standing confidently at a podium in the center of a well-lit conference room filled with attentive colleagues. The room is spacious with ample seating arranged in rows. The person is wearing a tailored suit with a crisp white shirt underneath, polished shoes, and a well-groomed hairstyle. They are holding a sleek laptop, projecting slides with engaging visuals and dynamic text animations. The lighting highlights their sharp profile and confident demeanor. Colleagues are nodding and taking notes, all focused on the presentation. The background features modern, minimalist decor with clean lines and subtle textures. Soft ambient music plays in the background. Close-up shot of the presenter's face, medium shot of the entire conference room. The faint, rhythmic clicking of a laptop keyboard and the quiet rustle of paper as colleagues take notes.\n\noverall_soundscape: A quiet, professional conference room atmosphere with a low ambient air conditioning hum.\n\nnon_diegetic_music: Soft ambient music",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/258.mp4",
+      "video_sha256": "bba32620c8341cde4720b0cdaa3ffd59c2362e6ac715643cbb169070c4e481ed",
+      "raw_scores": {
+        "subject_consistency": "0.9885611325744691",
+        "motion_smoothness": "0.9966648274977026",
+        "dynamic_degree": "False"
+      },
+      "coverage_metric": "motion_smoothness"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 0,
+      "source_id": "0",
+      "seed": 0,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "In a still frame, a stop sign",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] In a still frame, a stop sign. A still frame of a classic octagonal red stop sign with bold white lettering and a white border, mounted on a metal post. The background consists of a quiet, empty suburban street corner with motionless green trees and a clear, static blue sky. The camera and all elements are completely frozen.\n\noverall_soundscape: Near-silence with a faint, steady ambient noise floor and no distinct sound events.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/0.mp4",
+      "video_sha256": "db1ffb507fea082c2edde0736408f8eac12c2282b2f37ff95246ab7eca0bc8f8",
+      "raw_scores": {
+        "temporal_flickering": "0.9997098493517614"
+      },
+      "coverage_metric": "temporal_flickering"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 259,
+      "source_id": "259",
+      "seed": 259,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "a person washing the dishes",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A person washing dishes in a modern kitchen setting. The individual is a middle-aged woman with shoulder-length wavy brown hair, wearing an apron and rubber gloves. She has a gentle smile as she scrubs the dishes under a bright kitchen faucet. The background features sleek countertops, a tiled backsplash, and modern appliances. Soft ambient lighting casts shadows on the walls, highlighting the intricate patterns. She is using a variety of sponges and dish brushes, carefully rinsing each plate and glass. The sound of running water and the occasional clinking of dishes adds to the serene atmosphere. Medium shot, close-up of hands and face, tracking shots of the dishes being cleaned. The steady, rushing sound of water from the kitchen faucet and the distinct clinking of ceramic plates and glasses. The soft, rhythmic scrubbing sound of a sponge against the dishes.\n\noverall_soundscape: A quiet kitchen room tone with the gentle splashing of water in the sink.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/259.mp4",
+      "video_sha256": "9d912b0e8ad0e06f0c489ba0867c9d1172d5a601133276ec1189c0875b325ae4",
+      "raw_scores": {
+        "subject_consistency": "0.9671627612617927",
+        "motion_smoothness": "0.9946285545139663",
+        "dynamic_degree": "True"
+      },
+      "coverage_metric": "dynamic_degree"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 683,
+      "source_id": "683",
+      "seed": 683,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "Close up of grapes on a rotating table.",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] Close-up of a vibrant bunch of ripe grapes resting on a polished, marble rotating table. The table rotates slowly beneath the camera, casting a gentle, circular glow across the grapes. Each grape is perfectly formed, with deep purple skins and tender green tips. The grapes sway gently as the table turns, their surfaces glistening with a hint of moisture. The table is adorned with a few small decorative flowers and leaves, adding a touch of elegance. The lighting is soft and warm, creating a serene and almost dreamlike atmosphere. The grapes are displayed in a modern, minimalist setting, with clean lines and a neutral color palette. The focus is on the textures and colors of the grapes, showcasing their lusciousness and ripeness. The background is blurred, allowing the grapes to stand out prominently. Close-up, low-angle view. A faint, low-pitched mechanical hum of the rotating table motor is barely audible.\n\noverall_soundscape: An extremely quiet indoor room tone with a subtle, smooth mechanical rotation sound.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/683.mp4",
+      "video_sha256": "ac9210081cbb4ea8369db5cc2a6dfb78eb68b8445b0f45efb09037417af49cb1",
+      "raw_scores": {
+        "aesthetic_quality": "0.5946552753448486",
+        "imaging_quality": "71.07426237290905",
+        "overall_consistency": "0.2444007843732834"
+      },
+      "coverage_metric": "aesthetic_quality"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 684,
+      "source_id": "684",
+      "seed": 684,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "Turtle swimming in ocean.",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] CG game concept digital art, a majestic green turtle gracefully swimming through a vast and clear ocean. The turtle has smooth, chameleon-like skin that changes color to blend with the surroundings. It swims with powerful yet fluid movements, its shell glistening in the sunlight. The ocean is filled with schools of colorful fish and drifting seaweed. The background features underwater plants and coral reefs in vivid shades of blue and green. A serene and tranquil atmosphere with a hint of mystery. Low-angle, slow-motion shot focusing on the turtle's journey through the ocean. Low-frequency underwater rumbling and the gentle, muffled swooshing of water accompany the turtle's fluid movements.\n\noverall_soundscape: A deep, resonant underwater ambient soundscape with faint, distant bubbling.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/684.mp4",
+      "video_sha256": "5688190cc95ea2548dd526ce16dc5e28755c1823256ef4c9256d5ce4363a7de0",
+      "raw_scores": {
+        "aesthetic_quality": "0.6623873114585876",
+        "imaging_quality": "75.84906879548103",
+        "overall_consistency": "0.23466399312019348"
+      },
+      "coverage_metric": "imaging_quality"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 329,
+      "source_id": "329",
+      "seed": 329,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "a person",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] CG game concept digital art, a lone figure standing alone in a desolate wasteland. The person has tattered clothing, weathered skin, and sunken eyes. They wear a torn cloak over their shoulders and hold a rusted spear in one hand. The wasteland is filled with barren rocks, dried-up rivers, and twisted trees. The sky is a dull, gray hue, casting a gloomy atmosphere. The figure stands with a hunched posture, head bowed, as if lost in thought. The environment is dark and foreboding. Low-angle, close-up shot focusing on the person's face.\n\noverall_soundscape: A low, desolate wind howls faintly through the barren rocks and twisted, dry branches of the wasteland.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/329.mp4",
+      "video_sha256": "56975322a321f565b4e95fd2de48619c60d8200e59de3f758e97a21c5e42b051",
+      "raw_scores": {
+        "object_class": "1.0"
+      },
+      "coverage_metric": "object_class"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 75,
+      "source_id": "75",
+      "seed": 75,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "a bird and a cat",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A whimsical scene captured in a vibrant watercolor style, showcasing a majestic bird perched gracefully atop a slender tree branch, its feathers shimmering in iridescent hues of blue and green. The bird has piercing yellow eyes and a curved beak, its wings slightly spread for balance. Nearby, a curious cat peers over the edge of a nearby roof, its fur a mix of soft gray and black, eyes wide with interest. The cat has tufted ears and a fluffy tail, standing on its hind legs as it investigates the bird. The background is a lush garden filled with blooming flowers and tall grasses, with a gentle sunbeam casting dappled shadows. Soft pastel colors and gentle brushstrokes create a serene and peaceful atmosphere. Medium shot, side-by-side composition.\n\noverall_soundscape: A quiet, serene garden atmosphere with a very faint, gentle breeze rustling through tall grasses.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/75.mp4",
+      "video_sha256": "9c0c7d3142e607447c6374a258d8782f3f7c2232786c40fcc90a9755c3695da5",
+      "raw_scores": {
+        "multiple_objects": "1.0"
+      },
+      "coverage_metric": "multiple_objects"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 157,
+      "source_id": "157",
+      "seed": 157,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "A person is riding a bike",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A person is riding a bike along a winding mountain road under a clear blue sky. The person wears a lightweight biking helmet, snug fitting athletic clothing, and sturdy bike shoes. They lean slightly forward, gripping the handlebars firmly as they navigate through tight turns. The bike has bright yellow wheels contrasting against the green foliage on either side. The scenery includes tall pine trees, cascading waterfalls, and vibrant wildflowers. The person maintains a determined and focused expression, occasionally glancing behind them to check their path. The background gradually transitions from lush greenery to misty valleys as they ascend higher. The scene captures dynamic motion, with the person pedaling vigorously and the bike swaying gently in the breeze. The overall atmosphere is serene yet exhilarating. High definition slow-motion video. Wide shot of the person and bike on the road. The rhythmic clicking of the bicycle chain and the soft whir of tires spinning on the asphalt are audible.\n\noverall_soundscape: Rushing wind from the high-speed motion, set against a quiet mountain backdrop with a faint, distant sound of cascading water.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/157.mp4",
+      "video_sha256": "44e4e14bef4d81f6a562652ffd15e5b59af121e06cc3ac44dd838c3131e2a240",
+      "raw_scores": {
+        "human_action": "True"
+      },
+      "coverage_metric": "human_action"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 408,
+      "source_id": "408",
+      "seed": 408,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "a red bicycle",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A vibrant red bicycle stands prominently in the center of a bustling city street at midday. The bicycle has intricate patterns painted on its frame, adding a touch of whimsy and color. A young boy, no older than eight, sits confidently on the bike, his face filled with joy and determination. He wears a bright green helmet and shorts, both matching the vibrant red of the bicycle. His eyes sparkle as he gazes ahead, ready to pedal off. Behind him, a group of adults chat animatedly, their laughter mingling with the sounds of passing cars. In the background, towering skyscrapers cast long shadows, creating a dynamic urban landscape. The scene captures the energy and excitement of a lively city during peak hours. Mid-shot, full-body view. The distant, muffled chatter of adults and faint laughter blend with the low hum of passing city traffic.\n\noverall_soundscape: A bustling city street ambience with distant car engines, faint tire rolls, and indistinct background voices.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/408.mp4",
+      "video_sha256": "cf1d3e6435785966113935a6bf1a3729dc28c899964c27e66f092d8569f5aa1f",
+      "raw_scores": {
+        "color": "1.0"
+      },
+      "coverage_metric": "color"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 862,
+      "source_id": "862",
+      "seed": 862,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "a bicycle on the left of a car, front view",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A sleek black sports car parked on a city street, viewed from the front. The car gleams with polished chrome and has a modern, aerodynamic design. A bright red bicycle stands elegantly on the left side of the car, its tires spinning gently as if about to ride off. The bicycle has intricate detailing and a stylish handlebar design. The car's window shows a person inside, looking out curiously at the bicycle. The background is a bustling urban landscape with tall buildings and passing vehicles. Soft natural light filters through the trees and streetlights, casting warm shadows. Low-angle shot focusing on the interaction between the car and the bicycle. The bicycle tires spin with a faint, rhythmic clicking of the freewheel.\n\noverall_soundscape: A bustling urban background with distant city traffic hums, passing vehicles, and a faint, clean bicycle freewheel click.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/862.mp4",
+      "video_sha256": "898e0ba9fcab699efc06830c70b487b8ff6a7fc3280a06e7cdd37c47de58040e",
+      "raw_scores": {
+        "spatial_relationship": "1.0"
+      },
+      "coverage_metric": "spatial_relationship"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 777,
+      "source_id": "777",
+      "seed": 777,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "amusement park",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] Amusement park themed cinematic video, vibrant neon lights flickering overhead, colorful roller coasters winding through lush greenery. A group of young people, dressed in vibrant summer attire, laughing and posing for pictures. One child is wearing a Mickey Mouse costume, holding a small red balloon. Another wears a superhero cape, jumping over a small water slide. Parents watch from a distance, taking turns on the lazy river. The sun sets behind the amusement park, casting a warm orange glow. Cinematic wide shots capturing the excitement, mid-shot of the children interacting, close-ups of faces and expressions. Shot scale changes dynamically throughout the day. Motion of joyful laughter, spinning rides, and playful interactions. Vivid color palette, dynamic camera angles, and fast-paced editing. Indistinct, joyful laughter and excited chatter from the group of young people, accompanied by a splash of water from the slide.\n\noverall_soundscape: A bustling amusement park atmosphere with the distant mechanical whirring of rides, faint splashes of water, and a general wash of crowd noise.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/777.mp4",
+      "video_sha256": "c26704d2e8fc037dfc328526fb9aa5dd15bc4455e6cdf87188b82b08cb337d63",
+      "raw_scores": {
+        "background_consistency": "0.8552662919207317",
+        "scene": "0.75"
+      },
+      "coverage_metric": "scene"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 493,
+      "source_id": "493",
+      "seed": 493,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "A beautiful coastal beach in spring, waves lapping on sand, Van Gogh style",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] Van Gogh-inspired beach scene in springtime, a breathtakingly beautiful coastal beach adorned with vibrant hues and swirling brushstrokes. The waves gently lap on the golden sand, creating soft ripples. Soft pastel colors dominate the palette, with strokes of bright yellows, blues, and greens. Seagulls soar overhead, their wings spread wide. A lone figure strolls along the shore, barefoot, their silhouette against the backdrop of a serene sea. The sky is painted with vivid sunsets and dramatic clouds, adding to the dreamy atmosphere. The scene captures the essence of Van Gogh's masterpieces, filled with emotion and energy. Springtime breeze carries the scent of blooming flowers. Gentle low-angle shots, sweeping aerial views, and intimate close-ups reveal the intricate details and vibrant colors of this enchanting beach landscape. The gentle, rhythmic lapping of waves on the sandy shore, accompanied by the distant, faint cries of soaring seagulls.\n\noverall_soundscape: A soft, continuous coastal breeze rustling through the air, blending with the soothing sound of the sea.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/493.mp4",
+      "video_sha256": "aaa7e148c07b71c02e949ef2a09e7e08cfe01795bb84f2bf4076d687d96c12cd",
+      "raw_scores": {
+        "appearance_style": "0.24584425403225804"
+      },
+      "coverage_metric": "appearance_style"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 583,
+      "source_id": "583",
+      "seed": 583,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "A beautiful coastal beach in spring, waves lapping on sand, in super slow motion",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A picturesque coastal beach during the spring season, waves gently lapping against the golden sand in super slow motion. The sky is a soft pastel blue with fluffy white clouds. The sun shines brightly, casting gentle shadows. In the foreground, a young woman in a flowing white sundress with ruffles and delicate lace trim stands near the water's edge, her hair cascading down her back in a wavy pattern. She holds a small bouquet of wildflowers in her hand, her expression serene and joyful. Behind her, palm trees sway gracefully in the breeze, their leaves rustling softly. The background shows a calm sea, with distant waves breaking on the horizon. The entire scene is captured in stunning super slow motion, highlighting every detail and movement. The waves lap against the sand in a deep, elongated, low-frequency wash due to the super slow motion. Palm leaves rustle in a slow, deep, drawn-out whisper.\n\noverall_soundscape: A gentle, slowed-down coastal breeze fills the air, creating a calm and peaceful seaside atmosphere.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/583.mp4",
+      "video_sha256": "b53f73f4f2cc553941a8af45d25ca5d473d89528855f3bbdb9964a4f69fa1452",
+      "raw_scores": {
+        "temporal_style": "0.15049012005329132"
+      },
+      "coverage_metric": "temporal_style"
+    },
+    {
+      "benchmark": "vbench",
+      "sample_index": 685,
+      "source_id": "685",
+      "seed": 685,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "A storm trooper vacuuming the beach.",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A storm trooper from the Star Wars galaxy, clad in his iconic armor and wielding a utility vacuum cleaner, diligently vacuums the sandy beach at sunset. The trooper stands tall with his legs apart, arms outstretched as he vacuums up grains of sand and small debris. His helmet gleams under the orange glow of the setting sun, casting a dramatic silhouette against the vast expanse of the beach. The background features towering palm trees swaying gently in the breeze, with crashing waves in the distance. The atmosphere is filled with a sense of urgency and cleanliness, with subtle hints of danger lurking in the shadows. The scene captures the storm trooper's determined and focused demeanor amidst the serene yet chaotic beauty of nature. Low-angle shot, medium shot focusing on the storm trooper's face and the beach. The steady, high-pitched whirring and suction noise of a utility vacuum cleaner dominates the scene, accompanied by the faint, rhythmic crashing of waves in the background.\n\noverall_soundscape: A continuous vacuum motor hum and suction sound, layered over the distant, gentle roar of ocean waves and a soft breeze rustling palm trees.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/685.mp4",
+      "video_sha256": "68d0d636f07f24848b631f0d7f1e2ab4cb3f883c4c3c9cc60f2b52b692f3adae",
+      "raw_scores": {
+        "aesthetic_quality": "0.7691901326179504",
+        "imaging_quality": "74.15552459224578",
+        "overall_consistency": "0.33271524310112"
+      },
+      "coverage_metric": "overall_consistency"
+    },
+    {
+      "benchmark": "videogen_eval",
+      "sample_index": 0,
+      "source_id": "730",
+      "seed": 0,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "A static camera captures two men shaking hands happily in a modern office setting. The men are dressed in business casual attire, exhibiting joyful expressions with smiling faces. One man stands to the left of the other, both facing forward. They interact by firmly shaking hands. Both men remain stationary during the interaction. The video style is documentary. The lighting is bright with soft shadows, creating a professional atmosphere.",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A static, eye-level medium shot captures two men standing side-by-side in a modern office environment, facing directly toward the camera. The man on the left wears a light blue button-down shirt with sleeves rolled up, while the man on the right wears a dark grey blazer over a white t-shirt. Both men exhibit broad, joyful smiles, their eyes crinkling with happiness. Their right hands are clasped firmly in the center of the frame, maintaining a steady handshake. The background features blurred office elements, including a glass partition and a desk with a laptop, illuminated by bright, even lighting that casts soft, minimal shadows, creating a professional and clean atmosphere. The men remain stationary throughout the duration, holding their handshake and smiles without any significant movement or change in posture.\n\noverall_soundscape: A quiet, ambient office hum with faint, indistinct background chatter and the subtle, crisp sound of a firm handshake being held.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/videogen_eval/0.mp4",
+      "video_sha256": "aa73f4413f0c70f1875554be78d49d0fe421c972666ab3ec20f96031cd85ddfa",
+      "raw_scores": {
+        "PQ": "7.32259",
+        "CE": "3.01005",
+        "CU": "5.85198",
+        "PC": "1.81465",
+        "audio_aesthetics": "3.59249",
+        "desync_seconds": "2.0",
+        "imagebind_AV": "0.02799",
+        "imagebind_AT": "0.1047",
+        "javis_score": "0.04077964276075363"
+      }
+    },
+    {
+      "benchmark": "videogen_eval",
+      "sample_index": 1,
+      "source_id": "731",
+      "seed": 1,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "A static camera shows a man and a woman walking hand in hand on the street. They are casually dressed, with the woman wearing a summer dress and the man in a light jacket. Both exhibit relaxed and happy expressions. The man is in front, leading the walk with the woman following. They interact by holding hands while strolling. Both are walking forward steadily. The video style is candid. Natural daylight illuminates the scene with soft shadows, creating a lively urban atmosphere.",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A static, eye-level medium shot captures a candid moment on a sunlit city street during the day. A man and a woman walk hand in hand toward the camera, moving steadily forward. The man, positioned slightly ahead and leading the walk, wears a light-colored casual jacket over a t-shirt and dark trousers. The woman follows closely behind him, wearing a flowing summer dress and sandals. Both subjects exhibit relaxed, happy expressions, occasionally glancing at each other while maintaining eye contact with the path ahead. They hold hands firmly, their arms swinging naturally in rhythm with their steps. The background features a lively urban environment with blurred pedestrians, storefronts, and trees, illuminated by natural daylight that casts soft, distinct shadows on the pavement. The camera remains completely static, allowing the couple to move through the frame from the mid-ground toward the foreground.\n\noverall_soundscape: The ambient soundscape consists of the rhythmic, steady sound of footsteps on pavement, the gentle rustling of fabric as the subjects move, and a low-level background hum of city traffic and distant, indistinct chatter from passersby.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/videogen_eval/1.mp4",
+      "video_sha256": "212afadb8a295cc3c0aed44ae8c20cbdfc590c77b962e19a2e00714e47b50bdf",
+      "raw_scores": {
+        "PQ": "5.65136",
+        "CE": "3.48334",
+        "CU": "4.81419",
+        "PC": "2.70448",
+        "audio_aesthetics": "2.8111",
+        "desync_seconds": "1.0",
+        "imagebind_AV": "0.18151",
+        "imagebind_AT": "0.10933",
+        "javis_score": "0.12156140804290771"
+      }
+    },
+    {
+      "benchmark": "videogen_eval",
+      "sample_index": 2,
+      "source_id": "732",
+      "seed": 2,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "A close-up shot captures a boy stretching out his right hand to happily stroke the head of a Border Collie. The boy wears a colorful hoodie and has tousled hair. He has a beaming smile with bright eyes showing excitement. The boy is positioned to the left of the dog, both facing each other. The interaction involves the boy gently petting the dog. Both are calmly moving; the boy’s hand moves towards the dog’s head. The video style is intimate. Soft, natural lighting highlights the joyful moment, creating a warm and affectionate atmosphere.",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A close-up, eye-level shot captures a young boy and a Border Collie in an intimate, warm setting. The boy, positioned on the left side of the frame, wears a vibrant, multicolored hoodie and has tousled hair. He faces right, looking directly at the dog with a beaming smile and bright, excited eyes. The Border Collie, positioned on the right, faces left, its head tilted slightly upward toward the boy. Soft, natural lighting illuminates the scene, highlighting the texture of the dog's fur and the boy's joyful expression. The boy's right hand, initially resting near his chest, moves slowly and gently forward. His fingers extend to softly stroke the top of the dog's head. The dog remains calm, its ears perked, and it blinks slowly, enjoying the affection. The camera remains static, maintaining a tight framing on the interaction between the boy's hand and the dog's head, emphasizing the tender connection. The background is softly blurred, keeping the focus entirely on the subjects.\n\noverall_soundscape: The ambient sound is quiet and intimate, featuring the soft, rhythmic sound of the boy's hand gently brushing against the dog's fur. There are no other distinct environmental noises, creating a peaceful and focused auditory experience.\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/videogen_eval/2.mp4",
+      "video_sha256": "c4f62f41b0d73220df5918e45f76a4a6ea874fba321c9db54a189b274706e708",
+      "raw_scores": {
+        "PQ": "6.35027",
+        "CE": "3.62591",
+        "CU": "5.92633",
+        "PC": "1.99773",
+        "audio_aesthetics": "3.47619",
+        "desync_seconds": "1.1",
+        "imagebind_AV": "0.16391",
+        "imagebind_AT": "-0.00381",
+        "javis_score": "0.14137676358222961"
+      }
+    },
+    {
+      "benchmark": "videogen_eval",
+      "sample_index": 3,
+      "source_id": "733",
+      "seed": 3,
+      "width": 832,
+      "height": 480,
+      "num_frames": 124,
+      "fps": 24,
+      "steps": 32,
+      "original_prompt": "A zooming hyper-fast camera focuses on a red rose, showcasing the intricate details of its petals. The rose is vibrant with a deep red color and dewy texture. Although no facial features are present, the rose exudes a sense of beauty and delicacy. The rose is centered in the frame with no other objects nearby. There is no interaction as it is a still object. The rose remains stationary as the camera zooms in rapidly. The video style is macro. Bright, focused lighting accentuates the petal details, creating a serene and elegant atmosphere.",
+      "generation_prompt": "integrated_multimodal_description: [Shot 1] A macro-style video featuring a single, vibrant red rose centered in the frame against a dark, blurred background. The rose is stationary, with deep red petals exhibiting a dewy texture and intricate details. The camera executes a hyper-fast Zoom In with large amplitude, rapidly moving from a medium close-up to an extreme close-up of the rose's center. Bright, focused lighting accentuates the petal details, creating a serene and elegant atmosphere. No other objects are present, and there is no interaction.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A",
+      "video_url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/videogen_eval/3.mp4",
+      "video_sha256": "cb1b05f9d510104f017fe34be790773dc8ad670fc2cb44075ebacb4052be1bff",
+      "raw_scores": {
+        "PQ": "7.07828",
+        "CE": "3.45829",
+        "CU": "6.3293",
+        "PC": "1.73688",
+        "audio_aesthetics": "3.78225",
+        "desync_seconds": "1.9",
+        "imagebind_AV": "0.08088",
+        "imagebind_AT": "0.15929",
+        "javis_score": "0.10874862968921661"
+      }
+    }
+  ]
+}
