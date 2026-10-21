@@ -16,14 +16,11 @@
     "video_shift": 12.0,
     "audio_shift": 3.0,
     "checkpoint_fingerprint": "6a89bc90d4d4f0e09d5a61a5aaee1011ec56f0e5f75d1445316695332fdcb6d0",
-    "source_release_url": "https://huggingface.co/datasets/Orannue/data_vertical/tree/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019",
     "source_scores": {
       "per_sample_video.csv": {
-        "url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/per_sample_video.csv",
         "sha256": "f10ca89029598e939caae8b9691145b0637b2f028d21966508771d16ba9ebb8e"
       },
       "per_sample_audio.csv": {
-        "url": "https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/per_sample_audio.csv",
         "sha256": "b1e11a787209c087f86b0641570aff81b311529784495a5acc8c8f96ccd0f829"
       }
     },
