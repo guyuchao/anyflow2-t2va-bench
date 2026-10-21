@@ -125,46 +125,67 @@ Rerunning identical inputs can reuse valid cached scores. Use a new output direc
 
 The bundled Tag2Text and Synchformer code adapts removed Transformers interfaces. Tag2Text retains its original beam-search ranking and cache behavior so upgrading Transformers does not redefine the scene metric.
 
-## MiniMax-H3 base: 20 scored examples (32 steps)
+## MiniMax-H3 base: 704p, 20-clip evaluation
 
-Historical run `minimax_h3_base32_v2_20261019`: **832 × 480 pixels (width × height), 124 frames, 24 FPS, 32 actual transformer forwards**. Model: `MiniMaxAI/MiniMax-H3` base, **no LoRA**, BF16, native attention. Native scheduler: 33 raw sigma points (`num_inference_steps=33`) produce 32 forwards, with video/audio shifts 12/3. All 20 selected videos and generation receipts were checked for this configuration.
+MiniMax-H3 base without LoRA, **4 inference steps (NFE), 1280 × 704 pixels, 124 frames at 24 FPS**. Evaluated with `anyflow-bench` 0.2.7 on 11 VBench clips and 9 PDMD VideoGen-Eval clips, using corrected H3-style generation prompts, original VBench semantic references, and dataset-local sample IDs as seeds. These are diagnostic subset results, not a full-benchmark aggregate.
 
-These are recorded results from benchmark **0.2.1**, using `AnyFlow2-v2` prompts; they have not been rescored with the latest checkout. The subset contains 16 distinct VBench videos covering its 16 dimensions and VideoGen-Eval samples 0–3. VBench selection takes the smallest available unused sample ID for each dimension in the order below; selection does not rank scores. These 20 examples are not a full-benchmark aggregate.
+| Model | Steps | Clips | Total Video Quality ↑ | Quality ↑ | Semantic ↑ | Audiobox Aesthetics ↑ | ImageBind AV ↑ | DeSync (s) ↓ | Javis ↑ | ImageBind AT ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| MiniMax-H3 base | 4 | 20 | 85.404 | 85.944 | 83.243 | 3.137 | 0.0901 | 0.9444 | 0.0811 | 0.0888 |
 
-Sample IDs identify the scored clips. IDs and seeds are zero-based independently within each dataset; VideoGen-Eval source IDs are also shown. Prompt excerpts identify the samples; generation used the full multimodal prompts in the [20-sample JSON](docs/examples/minimax_h3_base_32step_20samples.json). [Download all corresponding raw scores as CSV](docs/examples/minimax_h3_base_32step_20samples.csv).
+Total Video Quality, Quality, and Semantic use a 0–100 scale. Lower DeSync is better; higher values are better for the other metrics.
 
-### VBench: 16 videos
+### Reproduce this 20-clip comparison
 
-The table includes every available scored dimension for each selected video. Values use each metric’s native per-sample scale, including `true`/`false` where returned by the metric; they are not uniformly percentages. VBench semantic metrics use original VBench text and labels.
+Use these exact dataset-local IDs; do not replace them with the first 20 prompts or renumber the selected clips:
 
-| Sample ID | Seed | Original prompt (excerpt) | Raw metric results |
-| --- | ---: | --- | --- |
-| `vbench/257` | 257 | a person swimming in ocean | `subject_consistency`: 0.909110<br>`motion_smoothness`: 0.980843<br>`dynamic_degree`: true |
-| `vbench/776` | 776 | alley | `background_consistency`: 0.960412<br>`scene`: 1.000000 |
-| `vbench/258` | 258 | a person giving a presentation to a room full of colleagues | `subject_consistency`: 0.988561<br>`motion_smoothness`: 0.996665<br>`dynamic_degree`: false |
-| `vbench/0` | 0 | In a still frame, a stop sign | `temporal_flickering`: 0.999710 |
-| `vbench/259` | 259 | a person washing the dishes | `subject_consistency`: 0.967163<br>`motion_smoothness`: 0.994629<br>`dynamic_degree`: true |
-| `vbench/683` | 683 | Close up of grapes on a rotating table. | `aesthetic_quality`: 0.594655<br>`imaging_quality`: 71.074262<br>`overall_consistency`: 0.244401 |
-| `vbench/684` | 684 | Turtle swimming in ocean. | `aesthetic_quality`: 0.662387<br>`imaging_quality`: 75.849069<br>`overall_consistency`: 0.234664 |
-| `vbench/329` | 329 | a person | `object_class`: 1.000000 |
-| `vbench/75` | 75 | a bird and a cat | `multiple_objects`: 1.000000 |
-| `vbench/157` | 157 | A person is riding a bike | `human_action`: true |
-| `vbench/408` | 408 | a red bicycle | `color`: 1.000000 |
-| `vbench/862` | 862 | a bicycle on the left of a car, front view | `spatial_relationship`: 1.000000 |
-| `vbench/777` | 777 | amusement park | `background_consistency`: 0.855266<br>`scene`: 0.750000 |
-| `vbench/493` | 493 | A beautiful coastal beach in spring, waves lapping on sand, Van Gogh style | `appearance_style`: 0.245844 |
-| `vbench/583` | 583 | A beautiful coastal beach in spring, waves lapping on sand, in super slow motion | `temporal_style`: 0.150490 |
-| `vbench/685` | 685 | A storm trooper vacuuming the beach. | `aesthetic_quality`: 0.769190<br>`imaging_quality`: 74.155525<br>`overall_consistency`: 0.332715 |
+- VBench: `0, 75, 157, 257, 329, 409, 493, 583, 683, 776, 862`.
+- PDMD VideoGen-Eval: `0, 1, 2, 3, 4, 5, 6, 7, 8`.
 
-### VideoGen-Eval: 4 videos
+The generation prompt files, relative to the repository root, are `src/anyflow_bench/prompts/eval_caption_vbench_h3.json` and `src/anyflow_bench/prompts/eval_caption_videogen_eval_h3.json`. Use the full `prompt` field, including its audio description. The library supplies the original VBench semantic references automatically.
 
-Audio Aesthetics = (PQ + CE + CU − PC) / 4. Lower DeSync (seconds) is better; higher values are better for the other columns. PQ/CE/CU/PC components and full-precision scores are included in the JSON and CSV.
+Generate one audiovisual clip per selected prompt at **width=1280, height=704, num_frames=124, fps=24**, with 32 kHz audio and **seed equal to the original dataset-local sample index**. Save under `samples/vbench/<ID>.mp4` or `samples/videogen_eval/<ID>.mp4`. For example, VBench ID 409 uses seed 409 and is saved as `samples/vbench/409.mp4`; VideoGen-Eval ID 0 uses seed 0, not its source ID 730.
 
-| Sample ID | Source ID | Seed | Original prompt (excerpt) | Audio Aesthetics ↑ | ImageBind AV ↑ | ImageBind AT ↑ | DeSync (s) ↓ | Javis ↑ |
-| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| `videogen_eval/0` | 730 | 0 | A static camera captures two men shaking hands happily in a modern office setting. The men a… | 3.592490 | 0.027990 | 0.104700 | 2.000000 | 0.040780 |
-| `videogen_eval/1` | 731 | 1 | A static camera shows a man and a woman walking hand in hand on the street. They are casuall… | 2.811100 | 0.181510 | 0.109330 | 1.000000 | 0.121561 |
-| `videogen_eval/2` | 732 | 2 | A close-up shot captures a boy stretching out his right hand to happily stroke the head of a… | 3.476190 | 0.163910 | -0.003810 | 1.100000 | 0.141377 |
-| `videogen_eval/3` | 733 | 3 | A zooming hyper-fast camera focuses on a red rose, showcasing the intricate details of its p… | 3.782250 | 0.080880 | 0.159290 | 1.900000 | 0.108749 |
+The reference base run uses BF16, native attention, no LoRA, no additional CFG branch, and the native MiniMax-H3 scheduler with video/audio shifts 12/3. Its four actual transformer forwards use raw sigma points `[1, 0.75, 0.5, 0.25, 0]`: this native pipeline receives `num_inference_steps=5` because it counts the terminal grid point. Match **4 actual forwards (NFE)** when comparing another method; its pipeline argument may differ.
 
-Source: historical run `minimax_h3_base32_v2_20261019`, using its original per-video and audio/AV score files. The JSON retains source CSV SHA-256 hashes and video SHA-256 values from generation receipts for traceability.
+```python
+from anyflow_bench import AnyFlowBench, generation_samples
+
+selection = {
+    'vbench': [0, 75, 157, 257, 329, 409, 493, 583, 683, 776, 862],
+    'videogen_eval': list(range(9)),
+}
+selected_samples = [
+    sample for sample in generation_samples()
+    if sample['sample_index'] in selection[sample['benchmark']]
+]
+assert len(selected_samples) == 20
+# Generate each sample using sample['prompt'] and sample['seed'].
+# Save it to 'samples/' + sample['video_path'] with the settings above.
+
+bench = AnyFlowBench(
+    cache_dir='experiments/pretrained_models',
+    devices=['cuda:0'],
+    width=1280,
+    height=704,
+)
+report = bench.evaluate(
+    samples_dir='samples',
+    output_dir='results/my_model_4step_704p_subset20',
+    model='my_model_4step_704p_subset20',
+    smoke_indices=selection,
+)
+# Convert the diagnostic report to the scales used in the table.
+metrics = {
+    key: 100 * report['video'][key]
+    for key in ('total_video_quality', 'quality', 'semantic')
+}
+metrics.update({
+    key: report['audio'][key]
+    for key in ('audio_aesthetics', 'imagebind_AV', 'desync_seconds',
+                'javis_score', 'imagebind_AT')
+})
+print(metrics)
+```
+
+Video metrics use the 11 VBench clips; audio and audiovisual metrics use the 9 VideoGen-Eval clips. Keep this split, prompt revision, seeds, resolution, duration, and metric configuration fixed across methods. Use a separate output directory per method. Subset reports intentionally retain `evaluation_mode: smoke` and `benchmark_complete: false`; compare them only with results for this exact subset, not with full-benchmark scores.
