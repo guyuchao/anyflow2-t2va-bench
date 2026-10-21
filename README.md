@@ -137,6 +137,8 @@ Total Video Quality, Quality, and Semantic use a 0–100 scale. Lower DeSync is 
 
 ### Per-case results
 
+Click a case ID to view its matching 704p video with audio. All 20 uploaded videos were verified against the generation receipts used for these scores.
+
 The average/aggregate table above summarizes this subset using the benchmark aggregation rules. VBench evaluates each clip only on its assigned dimensions; it does not assign all eight summary scores to every video. Video quality and semantic aggregates are normalized and weighted, not a simple average of the per-case values below.
 
 #### VBench: 11 cases
@@ -145,31 +147,31 @@ Values below are native per-video metric outputs (not uniformly percentages); bo
 
 | Case ID | Seed | Metric scores |
 |---|---:|---|
-| `vbench/0` | 0 | `temporal_flickering`: 0.999201 |
-| `vbench/75` | 75 | `multiple_objects`: 0.625000 |
-| `vbench/157` | 157 | `human_action`: true |
-| `vbench/257` | 257 | `dynamic_degree`: true<br>`motion_smoothness`: 0.979876<br>`subject_consistency`: 0.920841 |
-| `vbench/329` | 329 | `object_class`: 1.000000 |
-| `vbench/409` | 409 | `color`: 1.000000 |
-| `vbench/493` | 493 | `appearance_style`: 0.232417 |
-| `vbench/583` | 583 | `temporal_style`: 0.150154 |
-| `vbench/683` | 683 | `aesthetic_quality`: 0.602831<br>`imaging_quality`: 68.000990<br>`overall_consistency`: 0.233270 |
-| `vbench/776` | 776 | `background_consistency`: 0.969609<br>`scene`: 1.000000 |
-| `vbench/862` | 862 | `spatial_relationship`: 1.000000 |
+| [vbench/0](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/0.mp4) | 0 | `temporal_flickering`: 0.999201 |
+| [vbench/75](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/75.mp4) | 75 | `multiple_objects`: 0.625000 |
+| [vbench/157](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/157.mp4) | 157 | `human_action`: true |
+| [vbench/257](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/257.mp4) | 257 | `dynamic_degree`: true<br>`motion_smoothness`: 0.979876<br>`subject_consistency`: 0.920841 |
+| [vbench/329](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/329.mp4) | 329 | `object_class`: 1.000000 |
+| [vbench/409](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/409.mp4) | 409 | `color`: 1.000000 |
+| [vbench/493](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/493.mp4) | 493 | `appearance_style`: 0.232417 |
+| [vbench/583](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/583.mp4) | 583 | `temporal_style`: 0.150154 |
+| [vbench/683](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/683.mp4) | 683 | `aesthetic_quality`: 0.602831<br>`imaging_quality`: 68.000990<br>`overall_consistency`: 0.233270 |
+| [vbench/776](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/776.mp4) | 776 | `background_consistency`: 0.969609<br>`scene`: 1.000000 |
+| [vbench/862](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/vbench/862.mp4) | 862 | `spatial_relationship`: 1.000000 |
 
 #### PDMD VideoGen-Eval: 9 cases and average
 
 | Case ID | Seed | Audiobox Aesthetics ↑ | ImageBind AV ↑ | DeSync (s) ↓ | Javis ↑ | ImageBind AT ↑ |
 |---|---:|---:|---:|---:|---:|---:|
-| `videogen_eval/0` | 0 | 3.690740 | 0.053480 | 0.300000 | 0.056835 | 0.122120 |
-| `videogen_eval/1` | 1 | 2.673300 | 0.047200 | 0.300000 | 0.049343 | 0.022770 |
-| `videogen_eval/2` | 2 | 3.304090 | 0.031750 | 1.000000 | 0.035896 | -0.006190 |
-| `videogen_eval/3` | 3 | 3.780180 | 0.109540 | 1.800000 | 0.103830 | 0.162520 |
-| `videogen_eval/4` | 4 | 3.251770 | 0.147420 | 1.800000 | 0.140487 | 0.184420 |
-| `videogen_eval/5` | 5 | 2.449350 | 0.105620 | 0.000000 | 0.052862 | 0.111010 |
-| `videogen_eval/6` | 6 | 2.983120 | 0.053390 | 1.100000 | 0.068480 | -0.007510 |
-| `videogen_eval/7` | 7 | 3.051670 | 0.165550 | 0.700000 | 0.122297 | 0.061390 |
-| `videogen_eval/8` | 8 | 3.045070 | 0.097060 | 1.500000 | 0.099529 | 0.148340 |
+| [videogen_eval/0](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/0.mp4) | 0 | 3.690740 | 0.053480 | 0.300000 | 0.056835 | 0.122120 |
+| [videogen_eval/1](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/1.mp4) | 1 | 2.673300 | 0.047200 | 0.300000 | 0.049343 | 0.022770 |
+| [videogen_eval/2](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/2.mp4) | 2 | 3.304090 | 0.031750 | 1.000000 | 0.035896 | -0.006190 |
+| [videogen_eval/3](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/3.mp4) | 3 | 3.780180 | 0.109540 | 1.800000 | 0.103830 | 0.162520 |
+| [videogen_eval/4](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/4.mp4) | 4 | 3.251770 | 0.147420 | 1.800000 | 0.140487 | 0.184420 |
+| [videogen_eval/5](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/5.mp4) | 5 | 2.449350 | 0.105620 | 0.000000 | 0.052862 | 0.111010 |
+| [videogen_eval/6](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/6.mp4) | 6 | 2.983120 | 0.053390 | 1.100000 | 0.068480 | -0.007510 |
+| [videogen_eval/7](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/7.mp4) | 7 | 3.051670 | 0.165550 | 0.700000 | 0.122297 | 0.061390 |
+| [videogen_eval/8](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/8.mp4) | 8 | 3.045070 | 0.097060 | 1.500000 | 0.099529 | 0.148340 |
 | **Average (9 cases)** | — | 3.136588 | 0.090112 | 0.944444 | 0.081062 | 0.088763 |
 
 ### Reproduce this 20-clip comparison
