@@ -4,6 +4,14 @@
 
 当前分辨率配置为 **1280×704（横屏）**。历史 832×480 结果及其运行内协议快照保持原样；两种分辨率的分数应分开标注和比较。
 
+## 五 seed 扩展协议
+
+默认单 seed 协议及下方历史样本数不变。设置 `vbench_samples_per_prompt=5` 后，VBench 每条原始 prompt `i` 展开五次，`sample_index = seed = 5*i+j`，`j=0..4`；共 4730 条视频，PDMD 仍为 387 条。文件名使用展开后的 sample_index，评测按 `sample_index // 5` 取原始语义文本和维度标签。报告协议为 `Anyflow2-eval-v2-vbench-5seeds`。
+
+按各维度的原生 VBench 规则聚合所有视频，不选择最优 seed，不额外改变帧权重或 prompt 权重。color 无有效检测的样本仍排除并报告数量。子集选择使用原始 prompt ID，并检查五次重复全部齐全。单 seed 与五 seed 缓存不得混用。
+
+`deterministic=True` 在指标子进程中固定 seed=42 和 Python hash seed，开启严格确定性算子、配置 cuBLAS workspace、关闭 cuDNN benchmark 和 TF32。没有确定性实现的算子直接报错。可复现限定于相同输入、代码、模型权重、软硬件环境和配置；不保证跨版本逐 bit 相同，不修改生成/训练进程的 RNG。
+
 ## 1. 数据集与生成标准
 
 | 用途 | 冻结 prompt 文件 | 样本数 | seed |

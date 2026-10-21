@@ -12,13 +12,13 @@ import sys
 import tempfile
 
 from .common import (ROOT, QUALITY, SEMANTIC, AUDIO_METRICS, load_config, load_prompts,
-                     read_json, sha256, verify_input)
+                     read_json, sha256, verify_input, expanded_prompts)
 
 
-def generation_samples():
+def generation_samples(vbench_samples_per_prompt=1):
     """Both frozen prompt sets, with independent zero-based seeds and filenames."""
     return [dict(row, benchmark=dataset, video_path=f'{dataset}/{row["sample_index"]}.mp4')
-            for dataset in ('vbench', 'videogen_eval') for row in load_prompts(dataset)]
+            for dataset in ('vbench', 'videogen_eval') for row in expanded_prompts(dataset, vbench_samples_per_prompt)]
 
 
 def summary_row(report, model):
@@ -39,7 +39,8 @@ class AnyFlowBench:
     Existing scores are reusable only for identical inputs, config, and package code.
     """
 
-    def __init__(self, config=None, devices=('cuda:0',), cache_dir='experiments/pretrained_models', width=832, height=480):
+    def __init__(self, config=None, devices=('cuda:0',), cache_dir='experiments/pretrained_models', width=832, height=480,
+                 vbench_samples_per_prompt=None, deterministic=None):
         self.config_path = Path(config).resolve() if config is not None else None
         if config is not None:
             self.config = load_config(self.config_path)
@@ -49,6 +50,14 @@ class AnyFlowBench:
             paths.update(ffmpeg=shutil.which('ffmpeg'), ffprobe=shutil.which('ffprobe'))
             self.config = {'paths': paths, 'python': {'vbench': sys.executable},
                            'video': {'width': width, 'height': height}}
+        if vbench_samples_per_prompt is not None:
+            if not isinstance(vbench_samples_per_prompt, int) or isinstance(vbench_samples_per_prompt, bool) or vbench_samples_per_prompt < 1:
+                raise ValueError('vbench_samples_per_prompt must be a positive integer')
+            self.config['vbench_samples_per_prompt'] = vbench_samples_per_prompt
+        if deterministic is not None:
+            self.config['deterministic'] = deterministic
+        if vbench_samples_per_prompt is not None or deterministic is not None:
+            self.config_path = None
         self.devices = tuple(devices)
         if not self.devices or len(set(self.devices)) != len(self.devices):
             raise ValueError('Provide at least one distinct scoring device')
@@ -64,6 +73,9 @@ class AnyFlowBench:
         env['PATH'] = str(ffmpeg_bin) + os.pathsep + env.get('PATH', '')
         env['LD_LIBRARY_PATH'] = str(ffmpeg_bin.parent / 'lib') + os.pathsep + env.get('LD_LIBRARY_PATH', '')
         env.update(OMP_NUM_THREADS='2', TOKENIZERS_PARALLELISM='false', PYTHONUNBUFFERED='1')
+        env['PYTHONHASHSEED'] = '42'
+        if self.config.get('deterministic', False):
+            env['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'
         return env
 
     def _run(self, module, args, log, python=None):
@@ -156,7 +168,11 @@ class AnyFlowBench:
                           (['--smoke-indices', ','.join(map(str, self.smoke_indices[dataset]))] if self.smoke_indices else []),
                           folder / 'prepare.log')
             payload = verify_input(media, metrics[0], allow_smoke=bool(self.smoke_indices))
-            if self.smoke_indices and payload['sample_indices'] != self.smoke_indices[dataset]:
+            repeats = self.config.get('vbench_samples_per_prompt', 1) if dataset == 'vbench' else 1
+            if payload.get('samples_per_prompt', 1) != repeats:
+                raise ValueError('Prepared sample multiplicity differs from config; use a new output directory')
+            expected_indices = [i * repeats + j for i in self.smoke_indices[dataset] for j in range(repeats)] if self.smoke_indices else None
+            if self.smoke_indices and payload['sample_indices'] != expected_indices:
                 raise ValueError('Prepared smoke sample indices differ from requested indices')
             if payload.get('video', {'width': 832, 'height': 480}) != self.config.get('video', {'width': 832, 'height': 480}):
                 raise ValueError('Prepared media resolution differs from config; use a new output directory')

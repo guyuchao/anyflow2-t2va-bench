@@ -4,7 +4,7 @@ from fractions import Fraction
 from pathlib import Path
 import subprocess
 
-from .common import ROOT, PROMPTS, audio_reference, load_config, load_prompts, read_json, sha256, write_json
+from .common import ROOT, PROMPTS, audio_reference, load_config, load_prompts, expanded_prompts, read_json, sha256, write_json
 
 
 def check_video(info, require_audio, width=832, height=480):
@@ -30,12 +30,15 @@ def main():
     parser.add_argument('--smoke-indices', help='Comma-separated original sample indices; labels output as smoke only')
     args = parser.parse_args()
     config = load_config(args.config)
-    rows = load_prompts(args.dataset)
+    repeats = config.get('vbench_samples_per_prompt', 1) if args.dataset == 'vbench' else 1
+    rows = expanded_prompts(args.dataset, repeats)
+    if repeats > 1 and args.name_by != 'sample_index':
+        raise ValueError('Repeated samples must use sample_index filenames')
     if args.smoke_indices:
         indices = [int(i) for i in args.smoke_indices.split(',')]
-        if not indices or indices != sorted(set(indices)) or any(not 0 <= i < len(rows) for i in indices):
+        if not indices or indices != sorted(set(indices)) or any(not 0 <= i < len(load_prompts(args.dataset)) for i in indices):
             raise ValueError('Smoke indices must be unique, increasing, and in the frozen dataset')
-        rows = [rows[i] for i in indices]
+        rows = [row for row in rows if row['prompt_index'] in indices]
     out = args.out.resolve()
     if (out / 'media.json').exists():
         raise FileExistsError('Use a new output directory for a new evaluation run')
@@ -49,10 +52,11 @@ def main():
             config['paths']['ffprobe'], '-v', 'error', '-count_frames', '-show_streams', '-show_format',
             '-of', 'json', str(video)], text=True))
         check_video(info, require_audio=True, **config.get('video', {}))
-        record = {'sample_index': i, 'seed': i, 'source_id': row['source_id'],
+        record = {'sample_index': i, 'prompt_index': row['prompt_index'], 'repeat_index': row['repeat_index'],
+                  'seed': i, 'source_id': row['source_id'],
                   'video_path': str(video), 'video_sha256': sha256(video)}
         if args.dataset == 'vbench':
-            original = reference[i]
+            original = reference[row['prompt_index']]
             assert original['prompt_en'] == row['original_prompt']
             assert original['dimension'] == row['dimension']
             entry = dict(original)
@@ -69,6 +73,7 @@ def main():
             else:
                 entry['video_list'] = [str(video)]
             entry['sample_index'] = i
+            entry['prompt_index'] = row['prompt_index']
             infos.append(entry)
         else:
             audio = out / 'audio' / f'{i}.wav'
@@ -79,7 +84,7 @@ def main():
                           prompt_vision=row['original_prompt'], prompt_audio=audio_reference(row['prompt']))
         records.append(record)
     payload = {'video': config.get('video', {'width': 832, 'height': 480}), 'dataset': args.dataset, 'prompt_sha256': sha256(ROOT / 'prompts' / PROMPTS[args.dataset]),
-               'records': records, 'mode': 'smoke' if args.smoke_indices else 'full',
+               'samples_per_prompt': repeats, 'records': records, 'mode': 'smoke' if args.smoke_indices else 'full',
                'sample_indices': [r['sample_index'] for r in rows]}
     if infos:
         write_json(out / 'vbench_full_info.json', infos)

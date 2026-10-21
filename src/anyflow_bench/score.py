@@ -58,6 +58,13 @@ def setup(config):
     random.seed(42)
     np.random.seed(42)
     torch.manual_seed(42)
+    if config.get('deterministic', False):
+        os.environ['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.deterministic = True
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        torch.use_deterministic_algorithms(True)
 
 
 def metric_module(metric):
@@ -86,6 +93,13 @@ def run_vbench(args, config, payload, module):
             assert row['excluded_reason'] == 'no_colored_target_detection'
         else:
             finite(row['video_results'])
+    sample_ids = {p: r['sample_index'] for r in info for p in r['video_list']}
+    details.sort(key=lambda row: sample_ids[row['video_path']])
+    repeats = payload.get('samples_per_prompt', 1)
+    for row in details:
+        row['sample_index'] = sample_ids[row['video_path']]
+        row['prompt_index'] = row['sample_index'] // repeats
+        row['seed'] = row['sample_index']
     scored_count = sum(r['video_results'] is not None for r in details)
     return {'count': len(details), 'scored_count': scored_count, 'excluded_count': len(details) - scored_count,
             'scores': {'raw': finite(aggregate)}, 'per_sample': details}
@@ -163,7 +177,7 @@ def main():
             if not Path(config['paths'][key]).is_file():
                 raise FileNotFoundError(config['paths'][key])
     result = (run_vbench if args.metric in QUALITY + SEMANTIC else run_audio)(args, config, payload, module)
-    result.update(metric=args.metric, dataset=payload['dataset'], input_sha256=sha256(args.input),
+    result.update(samples_per_prompt=payload.get('samples_per_prompt', 1), metric=args.metric, dataset=payload['dataset'], input_sha256=sha256(args.input),
                   config_sha256=sha256(args.config), status='complete', mode=payload.get('mode', 'full'),
                   sample_indices=[r['sample_index'] for r in payload['records']])
     write_json(destination, result)

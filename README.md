@@ -44,6 +44,38 @@ experiments/pretrained_models/
 
 Javis reuses ImageBind and requires no separate checkpoint. This command downloads evaluation assets only, not MiniMax-H3 or generation LoRAs.
 
+## Five seeds per VBench prompt
+
+Install this feature branch in the evaluation environment:
+
+```bash
+python -m pip install --no-deps --upgrade "git+https://github.com/Orannue/Anyflow_T2VA_Bench.git@eval/vabench-five-seeds"
+```
+
+The bundled prompt JSONs stay unchanged. Set `vbench_samples_per_prompt=5` in both generation and evaluation. For original VBench prompt ID `i` and repetition `j` in `0..4`, the sample ID and seed are `5*i+j`. Save to `samples/vbench/<sample_id>.mp4`: prompt 0 produces files 0–4, prompt 1 produces 5–9, and prompt 945 produces 4725–4729. The 387 PDMD samples remain unchanged, with IDs/seeds 0–386. Total: **4730 + 387 = 5117 videos**.
+
+```python
+from anyflow_bench import AnyFlowBench, generation_samples
+
+samples = generation_samples(vbench_samples_per_prompt=5)
+# Generate using each sample's full prompt, seed, and unique video_path.
+bench = AnyFlowBench(
+    cache_dir='experiments/pretrained_models',
+    width=1280, height=704,
+    vbench_samples_per_prompt=5,
+    deterministic=True,
+)
+result = bench.evaluate('samples', 'evaluation_5seeds', model='my_model')
+```
+
+The FAR branch `eval/vabench-five-seeds` expands samples in `VABenchT2VADataset` using the original JSON `id`, independent of DataLoader shuffle, batch size, and rank. Its `test_h3_anyflow_anchor1e2_lora_step1000_4step_vabench.yml` sets `datasets.val_vabench.vbench_samples_per_prompt: 5` and `val.eval_cfg.val_vabench.deterministic: true`; the evaluator reads these settings. `validate()` and the prompt JSONs are unchanged. Changing the run name avoids mixing five-seed outputs with existing one-seed videos.
+
+Evaluation maps each video back to original prompt `sample_id // 5` and uses that prompt's original VBench text and dimension labels. Each dimension uses the existing native VBench aggregation across all its videos; it is not a best-of-five or a new prompt-weighted average. Color clips without valid detections remain excluded and their counts are reported. Video totals retain the existing normalization and 0.8/0.2 weighting. PDMD/audio aggregation is unchanged. Per-video results record sample ID, prompt ID and seed. Reports record the repeat count and a distinct protocol name; cache checks reject mismatched counts or missing/duplicate samples. For subset evaluation, `smoke_indices['vbench']` contains **original prompt IDs**, and all five repetitions are required.
+
+Every metric subprocess fixes Python/NumPy/Torch seed to 42 and `PYTHONHASHSEED=42`. Strict mode additionally sets `CUBLAS_WORKSPACE_CONFIG=:4096:8`, disables cuDNN benchmarking and TF32, and enables deterministic PyTorch algorithms with errors for unsupported operations (no silent fallback). Input processing order is fixed, and each metric runs in its own process regardless of node count. The benchmark does not change the training process's RNG settings. Reproducibility requires identical videos, weights, evaluator code, package versions, hardware and settings; it does not guarantee bitwise equality across Torch/CUDA versions. Strict-mode scores should be compared against other strict-mode runs, not assumed identical to historical default-mode scores.
+
+Validation: two independent strict-mode GPU evaluations on GB200 / Torch 2.11.0+cu128 produced exactly matching aggregates and per-sample scores for all 20 metrics. This check used 55 VBench fixture clips (11 original prompts × 5 copies) and 9 PDMD clips; it validates scoring repeatability and mapping, not the quality of newly generated five-seed videos.
+
 ## Generate benchmark samples
 
 ```python
