@@ -131,40 +131,40 @@ Historical run `minimax_h3_base32_v2_20261019`: **832 × 480 pixels (width × he
 
 These are recorded results from benchmark **0.2.1**, using `AnyFlow2-v2` prompts; they have not been rescored with the latest checkout. The subset contains 16 distinct VBench videos covering its 16 dimensions and VideoGen-Eval samples 0–3. VBench selection takes the smallest available unused sample ID for each dimension in the order below; selection does not rank scores. These 20 examples are not a full-benchmark aggregate.
 
-Each linked sample ID opens its scored video. IDs and seeds are zero-based independently within each dataset; VideoGen-Eval source IDs are also shown. Prompt excerpts identify the samples; generation used the full multimodal prompts in the [20-sample JSON](docs/examples/minimax_h3_base_32step_20samples.json). [Download all corresponding raw scores as CSV](docs/examples/minimax_h3_base_32step_20samples.csv).
+Sample IDs identify the scored clips. IDs and seeds are zero-based independently within each dataset; VideoGen-Eval source IDs are also shown. Prompt excerpts identify the samples; generation used the full multimodal prompts in the [20-sample JSON](docs/examples/minimax_h3_base_32step_20samples.json). [Download all corresponding raw scores as CSV](docs/examples/minimax_h3_base_32step_20samples.csv).
 
 ### VBench: 16 videos
 
 The table includes every available scored dimension for each selected video. Values use each metric’s native per-sample scale, including `true`/`false` where returned by the metric; they are not uniformly percentages. VBench semantic metrics use original VBench text and labels.
 
-| Sample ID / video | Seed | Original prompt (excerpt) | Raw metric results |
+| Sample ID | Seed | Original prompt (excerpt) | Raw metric results |
 | --- | ---: | --- | --- |
-| [vbench/257](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/257.mp4) | 257 | a person swimming in ocean | `subject_consistency`: 0.909110<br>`motion_smoothness`: 0.980843<br>`dynamic_degree`: true |
-| [vbench/776](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/776.mp4) | 776 | alley | `background_consistency`: 0.960412<br>`scene`: 1.000000 |
-| [vbench/258](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/258.mp4) | 258 | a person giving a presentation to a room full of colleagues | `subject_consistency`: 0.988561<br>`motion_smoothness`: 0.996665<br>`dynamic_degree`: false |
-| [vbench/0](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/0.mp4) | 0 | In a still frame, a stop sign | `temporal_flickering`: 0.999710 |
-| [vbench/259](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/259.mp4) | 259 | a person washing the dishes | `subject_consistency`: 0.967163<br>`motion_smoothness`: 0.994629<br>`dynamic_degree`: true |
-| [vbench/683](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/683.mp4) | 683 | Close up of grapes on a rotating table. | `aesthetic_quality`: 0.594655<br>`imaging_quality`: 71.074262<br>`overall_consistency`: 0.244401 |
-| [vbench/684](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/684.mp4) | 684 | Turtle swimming in ocean. | `aesthetic_quality`: 0.662387<br>`imaging_quality`: 75.849069<br>`overall_consistency`: 0.234664 |
-| [vbench/329](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/329.mp4) | 329 | a person | `object_class`: 1.000000 |
-| [vbench/75](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/75.mp4) | 75 | a bird and a cat | `multiple_objects`: 1.000000 |
-| [vbench/157](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/157.mp4) | 157 | A person is riding a bike | `human_action`: true |
-| [vbench/408](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/408.mp4) | 408 | a red bicycle | `color`: 1.000000 |
-| [vbench/862](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/862.mp4) | 862 | a bicycle on the left of a car, front view | `spatial_relationship`: 1.000000 |
-| [vbench/777](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/777.mp4) | 777 | amusement park | `background_consistency`: 0.855266<br>`scene`: 0.750000 |
-| [vbench/493](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/493.mp4) | 493 | A beautiful coastal beach in spring, waves lapping on sand, Van Gogh style | `appearance_style`: 0.245844 |
-| [vbench/583](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/583.mp4) | 583 | A beautiful coastal beach in spring, waves lapping on sand, in super slow motion | `temporal_style`: 0.150490 |
-| [vbench/685](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/vbench/685.mp4) | 685 | A storm trooper vacuuming the beach. | `aesthetic_quality`: 0.769190<br>`imaging_quality`: 74.155525<br>`overall_consistency`: 0.332715 |
+| `vbench/257` | 257 | a person swimming in ocean | `subject_consistency`: 0.909110<br>`motion_smoothness`: 0.980843<br>`dynamic_degree`: true |
+| `vbench/776` | 776 | alley | `background_consistency`: 0.960412<br>`scene`: 1.000000 |
+| `vbench/258` | 258 | a person giving a presentation to a room full of colleagues | `subject_consistency`: 0.988561<br>`motion_smoothness`: 0.996665<br>`dynamic_degree`: false |
+| `vbench/0` | 0 | In a still frame, a stop sign | `temporal_flickering`: 0.999710 |
+| `vbench/259` | 259 | a person washing the dishes | `subject_consistency`: 0.967163<br>`motion_smoothness`: 0.994629<br>`dynamic_degree`: true |
+| `vbench/683` | 683 | Close up of grapes on a rotating table. | `aesthetic_quality`: 0.594655<br>`imaging_quality`: 71.074262<br>`overall_consistency`: 0.244401 |
+| `vbench/684` | 684 | Turtle swimming in ocean. | `aesthetic_quality`: 0.662387<br>`imaging_quality`: 75.849069<br>`overall_consistency`: 0.234664 |
+| `vbench/329` | 329 | a person | `object_class`: 1.000000 |
+| `vbench/75` | 75 | a bird and a cat | `multiple_objects`: 1.000000 |
+| `vbench/157` | 157 | A person is riding a bike | `human_action`: true |
+| `vbench/408` | 408 | a red bicycle | `color`: 1.000000 |
+| `vbench/862` | 862 | a bicycle on the left of a car, front view | `spatial_relationship`: 1.000000 |
+| `vbench/777` | 777 | amusement park | `background_consistency`: 0.855266<br>`scene`: 0.750000 |
+| `vbench/493` | 493 | A beautiful coastal beach in spring, waves lapping on sand, Van Gogh style | `appearance_style`: 0.245844 |
+| `vbench/583` | 583 | A beautiful coastal beach in spring, waves lapping on sand, in super slow motion | `temporal_style`: 0.150490 |
+| `vbench/685` | 685 | A storm trooper vacuuming the beach. | `aesthetic_quality`: 0.769190<br>`imaging_quality`: 74.155525<br>`overall_consistency`: 0.332715 |
 
 ### VideoGen-Eval: 4 videos
 
 Audio Aesthetics = (PQ + CE + CU − PC) / 4. Lower DeSync (seconds) is better; higher values are better for the other columns. PQ/CE/CU/PC components and full-precision scores are included in the JSON and CSV.
 
-| Sample ID / video | Source ID | Seed | Original prompt (excerpt) | Audio Aesthetics ↑ | ImageBind AV ↑ | ImageBind AT ↑ | DeSync (s) ↓ | Javis ↑ |
+| Sample ID | Source ID | Seed | Original prompt (excerpt) | Audio Aesthetics ↑ | ImageBind AV ↑ | ImageBind AT ↑ | DeSync (s) ↓ | Javis ↑ |
 | --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| [videogen_eval/0](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/videogen_eval/0.mp4) | 730 | 0 | A static camera captures two men shaking hands happily in a modern office setting. The men a… | 3.592490 | 0.027990 | 0.104700 | 2.000000 | 0.040780 |
-| [videogen_eval/1](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/videogen_eval/1.mp4) | 731 | 1 | A static camera shows a man and a woman walking hand in hand on the street. They are casuall… | 2.811100 | 0.181510 | 0.109330 | 1.000000 | 0.121561 |
-| [videogen_eval/2](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/videogen_eval/2.mp4) | 732 | 2 | A close-up shot captures a boy stretching out his right hand to happily stroke the head of a… | 3.476190 | 0.163910 | -0.003810 | 1.100000 | 0.141377 |
-| [videogen_eval/3](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/videos/videogen_eval/3.mp4) | 733 | 3 | A zooming hyper-fast camera focuses on a red rose, showcasing the intricate details of its p… | 3.782250 | 0.080880 | 0.159290 | 1.900000 | 0.108749 |
+| `videogen_eval/0` | 730 | 0 | A static camera captures two men shaking hands happily in a modern office setting. The men a… | 3.592490 | 0.027990 | 0.104700 | 2.000000 | 0.040780 |
+| `videogen_eval/1` | 731 | 1 | A static camera shows a man and a woman walking hand in hand on the street. They are casuall… | 2.811100 | 0.181510 | 0.109330 | 1.000000 | 0.121561 |
+| `videogen_eval/2` | 732 | 2 | A close-up shot captures a boy stretching out his right hand to happily stroke the head of a… | 3.476190 | 0.163910 | -0.003810 | 1.100000 | 0.141377 |
+| `videogen_eval/3` | 733 | 3 | A zooming hyper-fast camera focuses on a red rose, showcasing the intricate details of its p… | 3.782250 | 0.080880 | 0.159290 | 1.900000 | 0.108749 |
 
 Source: [pinned historical release](https://huggingface.co/datasets/Orannue/data_vertical/tree/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019), [original per-video scores](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/per_sample_video.csv), and [original audio/AV scores](https://huggingface.co/datasets/Orannue/data_vertical/blob/d1d717facce8bd6333205e7923521cec018ec451/anyflow2_eval/minimax_h3_base32_v2_20261019/per_sample_audio.csv). The JSON includes source CSV SHA-256 hashes and each selected video’s SHA-256 from its generation receipt for traceability.
