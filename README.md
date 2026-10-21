@@ -46,11 +46,13 @@ Javis reuses ImageBind and requires no separate checkpoint. This command downloa
 
 ## Five seeds per VBench prompt
 
-Install this feature branch in the evaluation environment:
+The main branch supports five-seed evaluation. Install it in the evaluation environment:
 
 ```bash
-python -m pip install --no-deps --upgrade "git+https://github.com/Orannue/Anyflow_T2VA_Bench.git@eval/vabench-five-seeds"
+python -m pip install --no-deps --upgrade "git+https://github.com/Orannue/Anyflow_T2VA_Bench.git"
 ```
+
+The previous single-seed main is preserved on [`legacy/single-seed-v0.2.7`](https://github.com/Orannue/Anyflow_T2VA_Bench/tree/legacy/single-seed-v0.2.7). API defaults remain one sample per prompt for compatibility; the examples below explicitly select five seeds.
 
 The bundled prompt JSONs stay unchanged. Set `vbench_samples_per_prompt=5` in both generation and evaluation. For original VBench prompt ID `i` and repetition `j` in `0..4`, the sample ID and seed are `5*i+j`. Save to `samples/vbench/<sample_id>.mp4`: prompt 0 produces files 0–4, prompt 1 produces 5–9, and prompt 945 produces 4725–4729. The 387 PDMD samples remain unchanged, with IDs/seeds 0–386. Total: **4730 + 387 = 5117 videos**.
 
@@ -81,20 +83,20 @@ Validation: two independent strict-mode GPU evaluations on GB200 / Torch 2.11.0+
 ```python
 from anyflow_bench import generation_samples
 
-for sample in generation_samples():
+for sample in generation_samples(vbench_samples_per_prompt=5):
     prompt = sample['prompt']
     seed = sample['seed']
     video_path = sample['video_path']
     # Run your generation model and save an MP4 with audio at video_path.
 ```
 
-The benchmark contains 946 VBench prompts and 387 PDMD VideoGen-Eval prompts. Seeds start at zero independently for each dataset. Generation uses the full H3 prompt; VBench semantic evaluation uses the original VBench text and labels.
+The benchmark contains 946 VBench prompts and 387 PDMD VideoGen-Eval prompts. With five repetitions, generate 4730 VBench videos (seeds 0–4729) and 387 PDMD videos (seeds 0–386). Generation uses the full H3 prompt; VBench semantic evaluation uses the original VBench text and labels.
 
 Save clips in this layout:
 
 ```text
 samples/
-├── vbench/0.mp4 ... 945.mp4
+├── vbench/0.mp4 ... 4729.mp4
 └── videogen_eval/0.mp4 ... 386.mp4
 ```
 
@@ -110,6 +112,8 @@ bench = AnyFlowBench(
     devices=['cuda:0', 'cuda:1', 'cuda:2', 'cuda:3'],
     width=1280,
     height=704,
+    vbench_samples_per_prompt=5,
+    deterministic=True,
 )
 result = bench.evaluate(
     samples_dir='results/step4/samples',
@@ -227,7 +231,7 @@ selection = {
     'videogen_eval': list(range(9)),
 }
 selected_samples = [
-    sample for sample in generation_samples()
+    sample for sample in generation_samples(vbench_samples_per_prompt=1)
     if sample['sample_index'] in selection[sample['benchmark']]
 ]
 assert len(selected_samples) == 20
@@ -239,6 +243,8 @@ bench = AnyFlowBench(
     devices=['cuda:0'],
     width=1280,
     height=704,
+    vbench_samples_per_prompt=1,
+    deterministic=False,
 )
 report = bench.evaluate(
     samples_dir='samples',
