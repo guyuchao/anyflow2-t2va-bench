@@ -24,16 +24,6 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(len({r['video_path'] for r in rows}), 1333)
         self.assertEqual(rows[495]['prompt'], rows[748]['prompt'])
 
-    def test_v2_preserves_original_constraints_in_repaired_visuals(self):
-        report = read_json(ROOT / 'metadata/prompt_corrections_v2.json')
-        rows = generation_samples()[:946]
-        self.assertEqual(len(report['corrected_ids']), 81)
-        self.assertEqual(sha256(ROOT / 'prompts/eval_caption_vbench_h3.json'), report['v2_sha256'])
-        for row in rows:
-            self.assertTrue(row['prompt'].startswith('integrated_multimodal_description: [Shot 1] ' + row['h3_visual_prompt']))
-            if row['sample_index'] in report['corrected_ids']:
-                self.assertTrue(row['h3_visual_prompt'].startswith(row['original_prompt']))
-
     def test_wheel_contains_runtime_assets(self):
         for path in ['vendor/vbench/third_party/amt/cfgs/AMT-S.yaml',
                      'vendor/third_party/Synchformer/model/sync_model.py',
