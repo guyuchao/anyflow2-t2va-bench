@@ -174,7 +174,7 @@ Color 有一项原生的条件计分规则：仅当 GRiT 在至少一帧检测�
 
 ## 6. 来源
 
-冻结 prompt 来源及校验见 `metadata/prompt_provenance.txt`、`metadata/prompt_validation_report.json`。原提取记录见 `metadata/extraction_sources.json` 和 `metadata/adaptations.json`。这些为从独立 Anyflow2-eval 迁入时保留的历史出处记录。各第三方模块的许可证随 `vendor/` 分发；当前安装版本与文件哈希会写入每次评测的 `evaluator_sources.json`。
+冻结 prompt 校验见 `metadata/prompt_validation_report.json`，代码适配记录见 `metadata/adaptations.json`。各第三方模块的许可证随 `vendor/` 分发。
 
 ## 修正版的语义约束与对照评分
 

@@ -162,6 +162,8 @@ class BenchmarkTests(unittest.TestCase):
             first = bench.evaluate(root / 'samples', root / 'output', 'fixture-model')
             self.assertEqual(len(executed), 20)
             self.assertEqual(first['audio_aesthetics'], 3.25)
+            self.assertFalse((root / 'output/evaluator_sources.json').exists())
+            write_json(root / 'output/evaluator_sources.json', {'old.py': 'outdated hash'})
             self.assertEqual(bench.evaluate(root / 'samples', root / 'output', 'fixture-model'), first)
             self.assertEqual(len(executed), 20, 'Resume must not rerun completed scorers')
             changed = root / 'samples/videogen_eval/0.mp4'

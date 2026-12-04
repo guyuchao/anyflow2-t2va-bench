@@ -36,7 +36,7 @@ class AnyFlowBench:
     """Evaluate samples/{vbench,videogen_eval}/{sample_index}.mp4.
 
     The runtime JSON selects checkpoint paths and per-metric Python interpreters.
-    Existing scores are reusable only for identical inputs, config, and package code.
+    Existing scores are reusable only for identical inputs and config.
     """
 
     def __init__(self, config=None, devices=('cuda:0',), cache_dir='experiments/pretrained_models', width=832, height=480,
@@ -146,17 +146,10 @@ class AnyFlowBench:
 
         samples_dir, output = Path(samples_dir).resolve(), Path(output_dir).resolve()
         output.mkdir(parents=True, exist_ok=True)
-        # Refuse to mix resumed results with a different evaluator implementation.
-        signature = {str(p.relative_to(ROOT)): sha256(p) for p in sorted(ROOT.rglob('*'))
-                     if p.is_file() and p.suffix in ('.py', '.json', '.yaml')}
         from .common import write_json
         if self.config_path is None:
             self.config_path = output / 'runtime.json'
             write_json(self.config_path, self.config)
-        source_record = output / 'evaluator_sources.json'
-        if source_record.exists() and read_json(source_record) != signature:
-            raise ValueError('Evaluator code or prompts changed; use a new output directory')
-        write_json(source_record, signature)
         tasks = []
         for dataset, metrics in [('vbench', QUALITY + SEMANTIC), ('videogen_eval', AUDIO_METRICS)]:
             folder = output / dataset
