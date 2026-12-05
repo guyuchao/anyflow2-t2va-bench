@@ -347,7 +347,7 @@
       "coverage_metric": "overall_consistency"
     },
     {
-      "benchmark": "videogen_eval",
+      "benchmark": "vabench",
       "sample_index": 0,
       "source_id": "730",
       "seed": 0,
@@ -358,7 +358,7 @@
       "steps": 32,
       "original_prompt": "A static camera captures two men shaking hands happily in a modern office setting. The men are dressed in business casual attire, exhibiting joyful expressions with smiling faces. One man stands to the left of the other, both facing forward. They interact by firmly shaking hands. Both men remain stationary during the interaction. The video style is documentary. The lighting is bright with soft shadows, creating a professional atmosphere.",
       "generation_prompt": "integrated_multimodal_description: [Shot 1] A static, eye-level medium shot captures two men standing side-by-side in a modern office environment, facing directly toward the camera. The man on the left wears a light blue button-down shirt with sleeves rolled up, while the man on the right wears a dark grey blazer over a white t-shirt. Both men exhibit broad, joyful smiles, their eyes crinkling with happiness. Their right hands are clasped firmly in the center of the frame, maintaining a steady handshake. The background features blurred office elements, including a glass partition and a desk with a laptop, illuminated by bright, even lighting that casts soft, minimal shadows, creating a professional and clean atmosphere. The men remain stationary throughout the duration, holding their handshake and smiles without any significant movement or change in posture.\n\noverall_soundscape: A quiet, ambient office hum with faint, indistinct background chatter and the subtle, crisp sound of a firm handshake being held.\n\nnon_diegetic_music: N/A",
-      "video_path": "videos/videogen_eval/0.mp4",
+      "video_path": "videos/vabench/0.mp4",
       "video_sha256": "aa73f4413f0c70f1875554be78d49d0fe421c972666ab3ec20f96031cd85ddfa",
       "raw_scores": {
         "PQ": "7.32259",
@@ -373,7 +373,7 @@
       }
     },
     {
-      "benchmark": "videogen_eval",
+      "benchmark": "vabench",
       "sample_index": 1,
       "source_id": "731",
       "seed": 1,
@@ -384,7 +384,7 @@
       "steps": 32,
       "original_prompt": "A static camera shows a man and a woman walking hand in hand on the street. They are casually dressed, with the woman wearing a summer dress and the man in a light jacket. Both exhibit relaxed and happy expressions. The man is in front, leading the walk with the woman following. They interact by holding hands while strolling. Both are walking forward steadily. The video style is candid. Natural daylight illuminates the scene with soft shadows, creating a lively urban atmosphere.",
       "generation_prompt": "integrated_multimodal_description: [Shot 1] A static, eye-level medium shot captures a candid moment on a sunlit city street during the day. A man and a woman walk hand in hand toward the camera, moving steadily forward. The man, positioned slightly ahead and leading the walk, wears a light-colored casual jacket over a t-shirt and dark trousers. The woman follows closely behind him, wearing a flowing summer dress and sandals. Both subjects exhibit relaxed, happy expressions, occasionally glancing at each other while maintaining eye contact with the path ahead. They hold hands firmly, their arms swinging naturally in rhythm with their steps. The background features a lively urban environment with blurred pedestrians, storefronts, and trees, illuminated by natural daylight that casts soft, distinct shadows on the pavement. The camera remains completely static, allowing the couple to move through the frame from the mid-ground toward the foreground.\n\noverall_soundscape: The ambient soundscape consists of the rhythmic, steady sound of footsteps on pavement, the gentle rustling of fabric as the subjects move, and a low-level background hum of city traffic and distant, indistinct chatter from passersby.\n\nnon_diegetic_music: N/A",
-      "video_path": "videos/videogen_eval/1.mp4",
+      "video_path": "videos/vabench/1.mp4",
       "video_sha256": "212afadb8a295cc3c0aed44ae8c20cbdfc590c77b962e19a2e00714e47b50bdf",
       "raw_scores": {
         "PQ": "5.65136",
@@ -399,7 +399,7 @@
       }
     },
     {
-      "benchmark": "videogen_eval",
+      "benchmark": "vabench",
       "sample_index": 2,
       "source_id": "732",
       "seed": 2,
@@ -410,7 +410,7 @@
       "steps": 32,
       "original_prompt": "A close-up shot captures a boy stretching out his right hand to happily stroke the head of a Border Collie. The boy wears a colorful hoodie and has tousled hair. He has a beaming smile with bright eyes showing excitement. The boy is positioned to the left of the dog, both facing each other. The interaction involves the boy gently petting the dog. Both are calmly moving; the boy’s hand moves towards the dog’s head. The video style is intimate. Soft, natural lighting highlights the joyful moment, creating a warm and affectionate atmosphere.",
       "generation_prompt": "integrated_multimodal_description: [Shot 1] A close-up, eye-level shot captures a young boy and a Border Collie in an intimate, warm setting. The boy, positioned on the left side of the frame, wears a vibrant, multicolored hoodie and has tousled hair. He faces right, looking directly at the dog with a beaming smile and bright, excited eyes. The Border Collie, positioned on the right, faces left, its head tilted slightly upward toward the boy. Soft, natural lighting illuminates the scene, highlighting the texture of the dog's fur and the boy's joyful expression. The boy's right hand, initially resting near his chest, moves slowly and gently forward. His fingers extend to softly stroke the top of the dog's head. The dog remains calm, its ears perked, and it blinks slowly, enjoying the affection. The camera remains static, maintaining a tight framing on the interaction between the boy's hand and the dog's head, emphasizing the tender connection. The background is softly blurred, keeping the focus entirely on the subjects.\n\noverall_soundscape: The ambient sound is quiet and intimate, featuring the soft, rhythmic sound of the boy's hand gently brushing against the dog's fur. There are no other distinct environmental noises, creating a peaceful and focused auditory experience.\n\nnon_diegetic_music: N/A",
-      "video_path": "videos/videogen_eval/2.mp4",
+      "video_path": "videos/vabench/2.mp4",
       "video_sha256": "c4f62f41b0d73220df5918e45f76a4a6ea874fba321c9db54a189b274706e708",
       "raw_scores": {
         "PQ": "6.35027",
@@ -425,7 +425,7 @@
       }
     },
     {
-      "benchmark": "videogen_eval",
+      "benchmark": "vabench",
       "sample_index": 3,
       "source_id": "733",
       "seed": 3,
@@ -436,7 +436,7 @@
       "steps": 32,
       "original_prompt": "A zooming hyper-fast camera focuses on a red rose, showcasing the intricate details of its petals. The rose is vibrant with a deep red color and dewy texture. Although no facial features are present, the rose exudes a sense of beauty and delicacy. The rose is centered in the frame with no other objects nearby. There is no interaction as it is a still object. The rose remains stationary as the camera zooms in rapidly. The video style is macro. Bright, focused lighting accentuates the petal details, creating a serene and elegant atmosphere.",
       "generation_prompt": "integrated_multimodal_description: [Shot 1] A macro-style video featuring a single, vibrant red rose centered in the frame against a dark, blurred background. The rose is stationary, with deep red petals exhibiting a dewy texture and intricate details. The camera executes a hyper-fast Zoom In with large amplitude, rapidly moving from a medium close-up to an extreme close-up of the rose's center. Bright, focused lighting accentuates the petal details, creating a serene and elegant atmosphere. No other objects are present, and there is no interaction.\n\noverall_soundscape: N/A\n\nnon_diegetic_music: N/A",
-      "video_path": "videos/videogen_eval/3.mp4",
+      "video_path": "videos/vabench/3.mp4",
       "video_sha256": "cb1b05f9d510104f017fe34be790773dc8ad670fc2cb44075ebacb4052be1bff",
       "raw_scores": {
         "PQ": "7.07828",

@@ -18,7 +18,7 @@ from .common import (ROOT, QUALITY, SEMANTIC, AUDIO_METRICS, load_config, load_p
 def generation_samples(vbench_samples_per_prompt=1):
     """Both frozen prompt sets, with independent zero-based seeds and filenames."""
     return [dict(row, benchmark=dataset, video_path=f'{dataset}/{row["sample_index"]}.mp4')
-            for dataset in ('vbench', 'videogen_eval') for row in expanded_prompts(dataset, vbench_samples_per_prompt)]
+            for dataset in ('vbench', 'vabench') for row in expanded_prompts(dataset, vbench_samples_per_prompt)]
 
 
 def summary_row(report, model):
@@ -33,7 +33,7 @@ def summary_row(report, model):
 
 
 class AnyFlowBench:
-    """Evaluate samples/{vbench,videogen_eval}/{sample_index}.mp4.
+    """Evaluate samples/{vbench,vabench}/{sample_index}.mp4.
 
     The runtime JSON selects checkpoint paths and per-metric Python interpreters.
     Existing scores are reusable only for identical inputs and config.
@@ -151,7 +151,7 @@ class AnyFlowBench:
             self.config_path = output / 'runtime.json'
             write_json(self.config_path, self.config)
         tasks = []
-        for dataset, metrics in [('vbench', QUALITY + SEMANTIC), ('videogen_eval', AUDIO_METRICS)]:
+        for dataset, metrics in [('vbench', QUALITY + SEMANTIC), ('vabench', AUDIO_METRICS)]:
             folder = output / dataset
             folder.mkdir(exist_ok=True)
             media = folder / 'media.json'
@@ -210,7 +210,7 @@ class AnyFlowBench:
         from .common import write_json
 
         self._run('summarize', ['--video-scores', output / 'vbench/scores', '--audio-scores',
-                  output / 'videogen_eval/scores', '--output', output / 'details.json'] + (['--smoke'] if self.smoke_indices else []), output / 'summarize.log')
+                  output / 'vabench/scores', '--output', output / 'details.json'] + (['--smoke'] if self.smoke_indices else []), output / 'summarize.log')
         report = read_json(output / 'details.json')
         if self.smoke_indices:
             return report

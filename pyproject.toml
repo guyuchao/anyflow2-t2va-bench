@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anyflow-bench"
-version = "0.2.8"
+version = "0.3.0"
 description = "Frozen AnyFlow H3 audiovisual benchmark and isolated metric runners"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -3,7 +3,7 @@
   "prompt_revision": "AnyFlow2-v2",
   "created_utc": "2026-10-13T14:31:14.061307+00:00",
   "vbench_count": 946,
-  "videogen_eval_count": 387,
+  "vabench_count": 387,
   "corrected_count": 81,
   "corrected_ids": [
     0,

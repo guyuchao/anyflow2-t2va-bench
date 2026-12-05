@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PROMPTS = {'vbench': 'eval_caption_vbench_h3.json', 'videogen_eval': 'eval_caption_videogen_eval_h3.json'}
-COUNTS = {'vbench': 946, 'videogen_eval': 387}
+PROMPTS = {'vbench': 'eval_caption_vbench_h3.json', 'vabench': 'eval_caption_vabench_h3.json'}
+COUNTS = {'vbench': 946, 'vabench': 387}
 QUALITY = ['subject_consistency', 'background_consistency', 'motion_smoothness',
            'temporal_flickering', 'dynamic_degree', 'aesthetic_quality', 'imaging_quality']
 SEMANTIC = ['object_class', 'multiple_objects', 'human_action', 'color', 'spatial_relationship',
@@ -102,7 +102,7 @@ def load_config(path):
 
 def verify_input(path, metric, allow_smoke=False):
     payload = read_json(path)
-    dataset = 'vbench' if metric in QUALITY + SEMANTIC else 'videogen_eval'
+    dataset = 'vbench' if metric in QUALITY + SEMANTIC else 'vabench'
     if payload['dataset'] != dataset:
         raise ValueError(f'{metric} requires {dataset}')
     rows = payload['records']

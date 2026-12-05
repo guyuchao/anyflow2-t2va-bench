@@ -17,7 +17,7 @@
 | 用途 | 冻结 prompt 文件 | 样本数 | seed |
 |---|---|---:|---|
 | 视频 Quality / Semantic / Total | [eval_caption_vbench_h3.json](prompts/eval_caption_vbench_h3.json) | 946 | 0–945 |
-| 音频美学、同步、跨模态对齐、JavisScore | [eval_caption_videogen_eval_h3.json](prompts/eval_caption_videogen_eval_h3.json) | 387 | 0–386 |
+| 音频美学、同步、跨模态对齐、JavisScore | [eval_caption_vabench_h3.json](prompts/eval_caption_vabench_h3.json) | 387 | 0–386 |
 
 所有模型使用相同的 `prompt` 字段生成，每条生成一次。宽 **1280**、高 **704**，**124 frames，24 fps**，视频名义时长 `124/24 ≈ 5.166667 s`。每份数据集分别从 0 开始，`seed = sample_index`；VideoGen-Eval 的源 ID 730–1116 只是来源标识，不是 seed。
 
@@ -159,7 +159,7 @@ Color 有一项原生的条件计分规则：仅当 GRiT 在至少一帧检测�
 
 ## 5. 包接口与输出
 
-安装及 FAR-Dev 接入见包 README 与 FAR-Dev `docs/anyflow_av_bench.md`。使用 `AnyFlowBench(runtime_config, devices=[...]).evaluate(samples_dir, output_dir, model)`；输入按 `samples/{vbench,videogen_eval}/{sample_index}.mp4` 存放。
+安装及 FAR-Dev 接入见包 README 与 FAR-Dev `docs/anyflow_av_bench.md`。使用 `AnyFlowBench(runtime_config, devices=[...]).evaluate(samples_dir, output_dir, model)`；输入按 `samples/{vbench,vabench}/{sample_index}.mp4` 存放。
 
 正式评测必须覆盖两组全部样本。中断后只复用媒体、配置、评测代码哈希完全一致的结果。详细结果保存于 `details.json`，包括 16 项视频原始分/归一化分及 PQ、CE、CU、PC；最终 `summary.json` 和 `metrics_summary.csv` 只包含模型名称和八项指标：
 

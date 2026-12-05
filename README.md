@@ -97,8 +97,10 @@ Save clips in this layout:
 ```text
 samples/
 ├── vbench/0.mp4 ... 4729.mp4
-└── videogen_eval/0.mp4 ... 386.mp4
+└── vabench/0.mp4 ... 386.mp4
 ```
+
+The audio-video input directory is named `vabench/`. For older outputs, rename `videogen_eval/` to `vabench/` and use a new evaluation output directory; video IDs and contents stay unchanged.
 
 Inputs must contain audio and have 124 frames at 24 FPS. Resolution is specified when constructing the evaluator. Use separate sample and evaluation directories for each inference step count.
 
@@ -142,7 +144,7 @@ srun --nodes=4 --ntasks=4 --ntasks-per-node=1 \
 
 Rank 0 prepares inputs once. Pending metric tasks are partitioned across ranks without splitting or changing metric algorithms. After every task completes, rank 0 writes the summary and broadcasts the result to all ranks. Only rank 0 should write any additional application-level result files. Valid cached metric results are skipped on resume. Preparation, scoring, and summary errors are reported to all ranks.
 
-For a diagnostic subset, pass `smoke_indices={'vbench': [...], 'videogen_eval': [...]}` to `evaluate()`. Use original dataset-local IDs and include coverage for every video metric. The returned report is marked `evaluation_mode: smoke` and `benchmark_complete: false`; it is not a full benchmark summary.
+For a diagnostic subset, pass `smoke_indices={'vbench': [...], 'vabench': [...]}` to `evaluate()`. Use original dataset-local IDs and include coverage for every video metric. The returned report is marked `evaluation_mode: smoke` and `benchmark_complete: false`; it is not a full benchmark summary.
 
 There are 20 metric tasks; tasks have different runtimes, so scaling is limited by the slowest assigned task. Coordination uses Gloo and does not reserve GPU memory for NCCL. The communication group is reused across successive `evaluate()` calls and closed at process exit. The original single-process API remains supported.
 
@@ -151,7 +153,7 @@ Outputs include:
 - `metrics_summary.csv`: one summary row.
 - `summary.json`: the same summary in JSON format.
 - `details.json`: detailed aggregate scores.
-- `vbench/scores/` and `videogen_eval/scores/`: per-metric and per-sample results.
+- `vbench/scores/` and `vabench/scores/`: per-metric and per-sample results.
 
 Summary columns are `model`, `total_video_quality`, `quality`, `semantic`, `audio_aesthetics`, `imagebind_AV`, `desync_seconds`, `javis_score`, and `imagebind_AT`.
 
@@ -199,15 +201,15 @@ Values below are native per-video metric outputs (not uniformly percentages); bo
 
 | Case ID | Seed | Audiobox Aesthetics ↑ | ImageBind AV ↑ | DeSync (s) ↓ | Javis ↑ | ImageBind AT ↑ |
 |---|---:|---:|---:|---:|---:|---:|
-| [videogen_eval/0](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/0.mp4) | 0 | 3.690740 | 0.053480 | 0.300000 | 0.056835 | 0.122120 |
-| [videogen_eval/1](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/1.mp4) | 1 | 2.673300 | 0.047200 | 0.300000 | 0.049343 | 0.022770 |
-| [videogen_eval/2](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/2.mp4) | 2 | 3.304090 | 0.031750 | 1.000000 | 0.035896 | -0.006190 |
-| [videogen_eval/3](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/3.mp4) | 3 | 3.780180 | 0.109540 | 1.800000 | 0.103830 | 0.162520 |
-| [videogen_eval/4](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/4.mp4) | 4 | 3.251770 | 0.147420 | 1.800000 | 0.140487 | 0.184420 |
-| [videogen_eval/5](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/5.mp4) | 5 | 2.449350 | 0.105620 | 0.000000 | 0.052862 | 0.111010 |
-| [videogen_eval/6](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/6.mp4) | 6 | 2.983120 | 0.053390 | 1.100000 | 0.068480 | -0.007510 |
-| [videogen_eval/7](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/7.mp4) | 7 | 3.051670 | 0.165550 | 0.700000 | 0.122297 | 0.061390 |
-| [videogen_eval/8](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/8.mp4) | 8 | 3.045070 | 0.097060 | 1.500000 | 0.099529 | 0.148340 |
+| [vabench/0](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/0.mp4) | 0 | 3.690740 | 0.053480 | 0.300000 | 0.056835 | 0.122120 |
+| [vabench/1](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/1.mp4) | 1 | 2.673300 | 0.047200 | 0.300000 | 0.049343 | 0.022770 |
+| [vabench/2](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/2.mp4) | 2 | 3.304090 | 0.031750 | 1.000000 | 0.035896 | -0.006190 |
+| [vabench/3](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/3.mp4) | 3 | 3.780180 | 0.109540 | 1.800000 | 0.103830 | 0.162520 |
+| [vabench/4](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/4.mp4) | 4 | 3.251770 | 0.147420 | 1.800000 | 0.140487 | 0.184420 |
+| [vabench/5](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/5.mp4) | 5 | 2.449350 | 0.105620 | 0.000000 | 0.052862 | 0.111010 |
+| [vabench/6](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/6.mp4) | 6 | 2.983120 | 0.053390 | 1.100000 | 0.068480 | -0.007510 |
+| [vabench/7](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/7.mp4) | 7 | 3.051670 | 0.165550 | 0.700000 | 0.122297 | 0.061390 |
+| [vabench/8](https://huggingface.co/datasets/Orannue/data_vertical/blob/1e48cda4764fd46e507fe4886b414b2dafa77780/anyflow2_eval/minimax_h3_base4_704p_subset20_20261021/videos/videogen_eval/8.mp4) | 8 | 3.045070 | 0.097060 | 1.500000 | 0.099529 | 0.148340 |
 | **Average (9 cases)** | — | 3.136588 | 0.090112 | 0.944444 | 0.081062 | 0.088763 |
 
 ### Reproduce this 20-clip comparison
@@ -217,9 +219,9 @@ Use these exact dataset-local IDs; do not replace them with the first 20 prompts
 - VBench: `0, 75, 157, 257, 329, 409, 493, 583, 683, 776, 862`.
 - PDMD VideoGen-Eval: `0, 1, 2, 3, 4, 5, 6, 7, 8`.
 
-The generation prompt files, relative to the repository root, are `src/anyflow_bench/prompts/eval_caption_vbench_h3.json` and `src/anyflow_bench/prompts/eval_caption_videogen_eval_h3.json`. Use the full `prompt` field, including its audio description. The library supplies the original VBench semantic references automatically.
+The generation prompt files, relative to the repository root, are `src/anyflow_bench/prompts/eval_caption_vbench_h3.json` and `src/anyflow_bench/prompts/eval_caption_vabench_h3.json`. Use the full `prompt` field, including its audio description. The library supplies the original VBench semantic references automatically.
 
-Generate one audiovisual clip per selected prompt at **width=1280, height=704, num_frames=124, fps=24**, with 32 kHz audio and **seed equal to the original dataset-local sample index**. Save under `samples/vbench/<ID>.mp4` or `samples/videogen_eval/<ID>.mp4`. For example, VBench ID 409 uses seed 409 and is saved as `samples/vbench/409.mp4`; VideoGen-Eval ID 0 uses seed 0, not its source ID 730.
+Generate one audiovisual clip per selected prompt at **width=1280, height=704, num_frames=124, fps=24**, with 32 kHz audio and **seed equal to the original dataset-local sample index**. Save under `samples/vbench/<ID>.mp4` or `samples/vabench/<ID>.mp4`. For example, VBench ID 409 uses seed 409 and is saved as `samples/vbench/409.mp4`; VideoGen-Eval ID 0 uses seed 0, not its source ID 730.
 
 The reference base run uses BF16, native attention, no LoRA, no additional CFG branch, and the native MiniMax-H3 scheduler with video/audio shifts 12/3. Its four actual transformer forwards use raw sigma points `[1, 0.75, 0.5, 0.25, 0]`: this native pipeline receives `num_inference_steps=5` because it counts the terminal grid point. Match **4 actual forwards (NFE)** when comparing another method; its pipeline argument may differ.
 
@@ -228,7 +230,7 @@ from anyflow_bench import AnyFlowBench, generation_samples
 
 selection = {
     'vbench': [0, 75, 157, 257, 329, 409, 493, 583, 683, 776, 862],
-    'videogen_eval': list(range(9)),
+    'vabench': list(range(9)),
 }
 selected_samples = [
     sample for sample in generation_samples(vbench_samples_per_prompt=1)

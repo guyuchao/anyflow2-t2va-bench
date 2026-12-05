@@ -23,7 +23,7 @@ def load_group(folder, metrics, dataset, smoke=False):
         assert row['sample_indices'] == indices
         assert repeats == 1 or indices == [i * repeats + j for i in sorted({n // repeats for n in indices}) for j in range(repeats)]
         assert indices and indices == sorted(set(indices)) and all(0 <= i < count for i in indices)
-        if dataset == 'videogen_eval':
+        if dataset == 'vabench':
             assert row['count'] == len(indices)
             assert [r['sample_index'] for r in row['per_sample']] == indices
         else:
@@ -52,7 +52,7 @@ def main():
     parser.add_argument('--smoke', action='store_true', help='Produce a diagnostic report, not a full benchmark score')
     args = parser.parse_args()
     video = load_group(args.video_scores, QUALITY + SEMANTIC, 'vbench', smoke=args.smoke)
-    audio = load_group(args.audio_scores, AUDIO_METRICS, 'videogen_eval', smoke=args.smoke)
+    audio = load_group(args.audio_scores, AUDIO_METRICS, 'vabench', smoke=args.smoke)
     raw = {k: v['scores']['raw'] for k, v in video.items()}
     totals = video_totals(raw)
     repeats = next(iter(video.values())).get('samples_per_prompt', 1)
@@ -61,7 +61,7 @@ def main():
               'benchmark_complete': not args.smoke, 'video': {**totals, 'raw_dimensions': raw},
               'audio': {k: value for result in audio.values() for k, value in result['scores'].items()},
               'coverage': {'vbench_clips': len(next(iter(video.values()))['sample_indices']),
-                           'videogen_eval_clips': len(next(iter(audio.values()))['sample_indices']) if args.smoke else 387,
+                           'vabench_clips': len(next(iter(audio.values()))['sample_indices']) if args.smoke else 387,
                            'dimension_counts': {k: v['count'] for k, v in video.items()},
                            'dimension_scored_counts': {k: v.get('scored_count', v['count']) for k, v in video.items()}}}
     write_json(args.output, report)

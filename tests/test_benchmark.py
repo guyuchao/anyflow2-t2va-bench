@@ -20,7 +20,7 @@ class BenchmarkTests(unittest.TestCase):
         rows = generation_samples()
         self.assertEqual(len(rows), 1333)
         self.assertEqual([rows[i]['seed'] for i in (0, 945, 946, 1332)], [0, 945, 0, 386])
-        self.assertEqual(rows[946]['video_path'], 'videogen_eval/0.mp4')
+        self.assertEqual(rows[946]['video_path'], 'vabench/0.mp4')
         self.assertEqual(len({r['video_path'] for r in rows}), 1333)
         self.assertEqual(rows[495]['prompt'], rows[748]['prompt'])
 
@@ -118,7 +118,7 @@ class BenchmarkTests(unittest.TestCase):
                         video.parent.mkdir(parents=True, exist_ok=True)
                         video.write_bytes(b'fixture media')
                         row = {'sample_index': i, 'video_path': str(video), 'video_sha256': sha256(video)}
-                        if dataset == 'videogen_eval':
+                        if dataset == 'vabench':
                             row.update(audio_path=str(video), audio_sha256=sha256(video))
                         rows.append(row)
                     payload = {'dataset': dataset, 'records': rows, 'mode': 'full',
@@ -156,7 +156,7 @@ class BenchmarkTests(unittest.TestCase):
             write_json(root / 'output/evaluator_sources.json', {'old.py': 'outdated hash'})
             self.assertEqual(bench.evaluate(root / 'samples', root / 'output', 'fixture-model'), first)
             self.assertEqual(len(executed), 20, 'Resume must not rerun completed scorers')
-            changed = root / 'samples/videogen_eval/0.mp4'
+            changed = root / 'samples/vabench/0.mp4'
             changed.write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError, 'Media changed'):
                 bench.evaluate(root / 'samples', root / 'output')
